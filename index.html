@@ -261,7 +261,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <p>Dedupes is a lifesteal PvP server where you can copy your best gear, but never your hearts.</p>
     <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div>
     <p class="under"><span id="online"></span><a href="https://discord.gg/eqDdFwuCNQ" data-members hidden></a></p>
-    <div class="dupe"><output id="count" aria-live="polite">8 swords</output><button class="btn" id="dupeBtn">/dupe</button></div>
+    <div class="dupe"><output id="count" aria-live="polite">1 sword</output><button class="btn" id="dupeBtn">/dupe</button></div>
   </div>
 </section>
 
@@ -674,11 +674,11 @@ function stage(cv,fov,lights,draw){
   return o;
 }
 
-let n=8, redraw=()=>{};
+let n=1, redraw=()=>{};
 $('#dupeBtn').onclick=()=>{
   n=n>=64?1:n*2;
   $('#count').textContent=n===1?'1 sword':n===64?'64 swords, a full stack':n+' swords';
-  $('#dupeBtn').textContent=n===64?'/clear':'/dupe';
+  $('#dupeBtn').textContent=n===64?'/trash':'/dupe';
   redraw();
 };
 try{
