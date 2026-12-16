@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dedupes lifesteal server</title>
+<meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel diamond sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, relics, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
+<meta name="description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Dedupes">
+<meta property="og:description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://john916ish.github.io/dedupes-website/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0d10;--line:#1d2227;--ink:#f3f7fa;--dim:#98a3ad;--cyan:#37bff8;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-stretch:125%;font-weight:850;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(42px,6.6vw,92px)}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:21px;font-weight:750;line-height:1.2}
+a{color:inherit}
+code{font:700 .94em "JetBrains Mono",Consolas,monospace;color:var(--cyan);white-space:nowrap}
+img{max-width:100%;image-rendering:pixelated}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.band{padding:clamp(72px,10vw,140px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+.lead{color:var(--dim);max-width:56ch;margin-top:18px;font-size:18px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--cyan);color:#00131d;font:750 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:#82d8ff}.btn:active{transform:translateY(2px)}
+.btn.alt{background:#191d22;color:var(--ink)}.btn.alt:hover{background:#2a3037}
+.btn.hit{background:var(--red);color:#200005}.btn.hit:hover{background:#ff7e8a}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;height:64px;padding:0 max(5vw,20px,(100vw - 1240px)/2);background:#000d;backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:900;font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:28px;height:28px}
+nav{display:flex;gap:24px}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;font-weight:600;padding:12px 0}
+nav a:hover{color:var(--ink)}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 64px);min-height:640px;max-height:1000px;overflow:hidden;background:radial-gradient(60% 70% at 72% 46%,#06293a 0,#020a0f 52%,#000 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#still{position:absolute;right:8%;top:14%;width:min(44%,560px);display:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(#0000,#000);pointer-events:none}
+.hero .in{position:relative;z-index:2;height:100%;width:min(1240px,100% - max(10vw,40px));display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.hero .in>*{pointer-events:auto;width:fit-content}
+.hero h1{max-width:7.6em}
+.hero p{font-size:20px;max-width:34ch;margin-top:20px;color:#c6d2da}
+.hero .opens{font-size:17px;font-weight:700;color:var(--red);margin:0 0 18px}
+.ip{display:flex;margin-top:30px;border-radius:8px;background:#0d1318;box-shadow:0 0 0 1px #24303a}
+.ip span{padding:0 20px;font:700 17px/56px "JetBrains Mono",Consolas,monospace;user-select:all}
+.ip .btn{min-height:56px;min-width:112px;border-radius:0 8px 8px 0}
+.hero .dupe{position:absolute;right:0;bottom:44px;display:flex;align-items:center;gap:16px}
+.dupe output{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.dupe .btn{font-family:"JetBrains Mono",Consolas,monospace;font-size:18px;background:#f3f7fa;color:#000}
+.dupe .btn:hover{background:#fff}
+
+.hero::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#000 22%,#000b 40%,#0000 60%);pointer-events:none}
+
+.clock{display:flex;gap:22px;margin-bottom:26px;font-variant-numeric:tabular-nums}
+.clock div{font-size:14px;color:#c6d2da}
+.clock b{display:block;font-size:clamp(28px,3vw,40px);font-weight:850;font-stretch:118%;line-height:1.05;color:#fff}
+.under{margin-top:14px!important;font-size:16px!important;min-height:25px}
+[hidden]{display:none!important}
+
+/* dupe */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.no{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:clamp(24px,2.9vw,38px);font-weight:800;font-stretch:115%;line-height:1.25;letter-spacing:-.015em}
+.no li{color:#b3bec7;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.no+p{margin-top:24px;color:var(--dim);max-width:58ch}
+
+/* hearts */
+#hearts{background:linear-gradient(#000,#1c0307 30%,#1c0307 70%,#000)}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:center}
+#heart{width:100%;height:clamp(340px,46vw,600px);display:block;touch-action:pan-y}
+.life{margin-top:36px;display:grid;gap:22px}
+.life p{color:#d9bfc3;max-width:48ch}
+.row{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(1px,.5vw,8px);margin-top:clamp(20px,4vw,48px)}
+.row img{width:100%;display:block}
+.row div{margin-top:10px;white-space:nowrap;color:#d9bfc3;font-size:15px}
+.row b{display:block;font-size:clamp(26px,3.6vw,44px);font-weight:850;font-stretch:125%;line-height:1.05;color:var(--red)}
+.row .end{direction:rtl}
+
+/* fights */
+.fights{margin-top:48px;border-top:1px solid var(--line)}
+.fights li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.fights h3{font-size:clamp(23px,2.5vw,32px);font-stretch:115%;font-weight:800;letter-spacing:-.015em}
+.fights p{color:var(--dim)}
+.fights strong{text-align:right;font-weight:700}
+
+/* look inside */
+.look{position:relative;min-height:min(86vh,860px);display:flex;align-items:end;background:url(img/enchanter.jpg) center 60%/cover}
+.look::before{content:"";position:absolute;inset:0;background:linear-gradient(#000,#0000 22%,#0000 45%,#000)}
+.look .in{position:relative;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+.look figure{margin:0;width:min(420px,100%)}
+.look figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #000}
+.look figcaption{margin-top:10px;color:#d5c6b8;font-size:15px}
+.look .lead{color:#e6d9cc}
+
+/* relics */
+.stock{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-weight:700}
+.stock span{color:var(--dim);font-weight:500}
+#relics{padding-block:clamp(40px,6vw,80px)}
+.top{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:0 max(5vw,20px,(100vw - 1240px)/2)}
+.arrows{display:flex;gap:8px}
+.arrows .btn{width:48px;padding:0;font-size:22px}
+.relics{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding:0 max(5vw,20px,(100vw - 1240px)/2) 20px;scroll-padding-left:max(5vw,20px,(100vw - 1240px)/2);scrollbar-color:#333b42 #000;scrollbar-width:thin}
+.relics li{flex:0 0 min(290px,78vw);scroll-snap-align:start;border-radius:12px;padding:26px;background:radial-gradient(90% 60% at 50% 27%,color-mix(in srgb,var(--c) 42%,#000),#0a0c0f 100%)}
+.relics img{display:block;width:150px;height:150px;margin:6px auto 30px;filter:drop-shadow(0 14px 14px #000a);transition:transform .25s}
+.relics li:hover img{transform:translateY(-8px) rotate(-5deg)}
+.relics small{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 62%,#fff)}
+.relics p{margin-top:8px;color:#b6c0c8;font-size:16px}
+
+/* leaderboards */
+.find{display:flex;gap:10px;margin-top:36px;max-width:560px}
+.find input{flex:1;min-height:52px;padding:0 18px;border:0;border-radius:6px;background:#12161a;box-shadow:inset 0 0 0 1px #2a323a;color:var(--ink);font:600 17px Archivo,Arial,sans-serif}
+.find .btn{min-height:52px}
+#card{margin-top:18px;min-height:27px;color:var(--dim)}
+.card{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding:24px;border-radius:12px;background:var(--panel);color:var(--ink)}
+.card img{width:72px;height:72px;border-radius:6px}
+.card h3{font-size:26px;font-stretch:115%}
+.card h3 small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-top:4px}
+.card div b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.card div span{color:var(--dim);font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:34px;padding:4px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#12161a;color:var(--dim);font:700 15px Archivo,Arial,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#f3f7fa;color:#000}
+.board{columns:2;column-gap:40px;margin-top:18px}
+.board li{display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid var(--line);break-inside:avoid}
+.board i{width:28px;font-style:normal;font-weight:800;color:var(--dim)}
+.board li:nth-child(1) i{color:#ffd700}.board li:nth-child(2) i{color:#d8d8d8}.board li:nth-child(3) i{color:#cd7f32}
+.board img{width:34px;height:34px;border-radius:4px}
+.board span{flex:1;font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.board b{font-variant-numeric:tabular-nums}
+.soon{margin-top:36px;padding:clamp(28px,4vw,48px);border-radius:12px;background:radial-gradient(70% 140% at 85% 50%,#06293a,#0b0d10);font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.35;text-wrap:balance}
+
+/* news + faq */
+.news{margin-top:44px;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:150px minmax(0,4fr) minmax(0,7fr);gap:10px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--cyan);font-weight:700}
+.news p{color:#b6c0c8;max-width:64ch}
+.faq{margin-top:40px;border-top:1px solid #12303d;max-width:900px}
+.faq details{border-bottom:1px solid #12303d}
+.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;padding:14px 0;font-size:clamp(18px,1.8vw,22px);font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:500;color:var(--cyan);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 40px 24px 0;color:#b3c7d2;max-width:66ch}
+
+/* advent */
+.doors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:48px}
+.doors li{position:relative;aspect-ratio:3/5;border-radius:6px;background:linear-gradient(#ffe9b0,#ff9d4d 45%,#d9303f);perspective:1300px}
+.doors span{position:absolute;inset:0;display:grid;place-items:center;border-radius:6px;transform-origin:left;transform:rotateY(-38deg);background:linear-gradient(90deg,#1b2026,#0c0f12);box-shadow:inset 0 0 0 1px #313941;font-size:clamp(26px,3.2vw,44px);font-weight:850;font-stretch:125%;transition:transform .4s}
+.doors li:hover span,.doors .open span{transform:rotateY(-62deg)}
+.doors li:last-child span{background:linear-gradient(90deg,#c32135,#7c0d1c);box-shadow:none}
+
+/* ranks */
+.ranks{margin-top:48px;display:grid;gap:6px}
+.ranks li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.15fr) 130px;gap:10px 28px;align-items:center;padding:16px 22px;background:var(--panel);border-radius:8px}
+.ranks h3{color:var(--c);font-stretch:118%;font-weight:850}
+.bar{display:flex;align-items:center;gap:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.bar i{height:14px;border-radius:2px;background:var(--c);width:calc(var(--n)*1.5%)}
+.ranks p{color:#b6c0c8;font-size:16px}
+.ranks strong{text-align:right;font-variant-numeric:tabular-nums}
+.ranks .head{background:none;padding-block:0;color:var(--dim);font-size:15px}
+.ranks .head :last-child{text-align:right}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px;color:var(--dim)}
+.after p{flex:1 1 320px;max-width:64ch}
+
+/* join */
+#join{background:linear-gradient(#000,#010e15)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:52px 0}
+.steps li{border-top:3px solid var(--cyan);padding-top:20px}
+.steps p{margin-top:10px;color:#b3c7d2}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta .ip{margin:0}
+.cta>.btn{min-height:56px}
+
+/* rules */
+#faq,#rules{background:#010e15;padding-top:0}
+#faq .in,#rules .in{border-top:1px solid #12303d;padding-top:clamp(56px,7vw,96px)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:44px}
+.rules h3{padding-bottom:14px;border-bottom:2px solid var(--c);color:var(--c)}
+.rules li{padding:13px 0;border-bottom:1px solid #10252f}
+.rules b{display:block}
+.rules span{color:#9db8c5;font-size:16px}
+footer{background:#010e15;padding:20px max(5vw,20px) 48px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer a{padding:11px 0;text-decoration:none;font-weight:650}footer a:hover{color:var(--cyan)}
+footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
+
+@media(max-width:1120px){nav{display:none}}
+@media(max-width:960px){
+  .beat{grid-template-columns:minmax(0,1fr)}#heart{height:380px}
+  .news li{grid-template-columns:minmax(0,1fr)}
+  .hero{height:auto;min-height:calc(100svh - 64px);max-height:none;background:radial-gradient(90% 42% at 50% 26%,#06293a 0,#020a0f 60%,#000 100%)}
+  #scene{height:400px}#still{left:20%;width:60%;top:20px}
+  .hero .in{justify-content:start;padding:372px 0 48px}
+  .hero .dupe{top:310px;bottom:auto;left:0;right:0;width:100%;justify-content:space-between}
+  .hero::before{display:none}
+  .hero h1{max-width:none}
+  .hero .ip{width:100%}.ip span{flex:1;padding:0 14px;font-size:15px}.ip .btn{min-width:86px;padding:0 14px}
+  .split,.rules{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fights li{grid-template-columns:minmax(0,1fr) auto}
+  .fights p{grid-column:1/-1;grid-row:2}
+  .ranks li{grid-template-columns:minmax(0,1fr) auto;padding:18px}
+  .ranks .bar,.ranks p{grid-column:1/-1}.ranks strong{grid-row:1;grid-column:2}
+  .ranks strong::after{content:" credits";color:var(--dim);font-weight:500}
+  .ranks .head{display:none}.bar::after{content:"per /dupe";color:var(--dim);font-weight:500;white-space:nowrap}
+  .bar i{width:calc(var(--n)*1%)}
+}
+@media(max-width:700px){
+  .board{columns:1}
+  .row{grid-template-columns:repeat(20,minmax(0,1fr))}.row div{font-size:13px;line-height:1.3}
+  .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .arrows{display:none}
+}
+@media(max-width:480px){.steps,.fights li{grid-template-columns:minmax(0,1fr)}.fights p{grid-row:auto}.fights strong{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><img id="mark" alt="" width="28" height="28">DEDUPES</a>
+  <nav aria-label="Sections"><a href="#dupe">Duping</a><a href="#hearts">Hearts</a><a href="#fights">Fights</a><a href="#relics">Relics</a><a href="#leaderboards">Leaderboards</a><a href="#ranks">Ranks</a><a href="#news">News</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#join">Join</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas><img id="still" alt="">
+  <div class="in">
+    <p class="opens" id="opens">Opens Friday, December 18 at 5 PM PST</p>
+    <div class="clock" id="clock" role="timer" hidden></div>
+    <h1>Dupe, gear, fight, repeat.</h1>
+    <p>Dedupes is a lifesteal PvP server where you can copy your best gear, but never your hearts.</p>
+    <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div>
+    <p class="under" id="online"></p>
+    <div class="dupe"><output id="count" aria-live="polite">8 swords</output><button class="btn" id="dupeBtn">/dupe</button></div>
+  </div>
+</section>
+
+<section class="band" id="dupe"><div class="in split">
+  <div>
+    <h2>Hold it, type it, have ten.</h2>
+    <p class="lead">Hold almost any item and run <code>/dupe 10</code>. Every player gets up to 10 copies per command, and ranks raise that to 50. Full shulkers and bundles work too.</p>
+  </div>
+  <div>
+    <ul class="no" aria-label="Items that cannot be duped"><li>Hearts</li><li>Relics</li><li>Crate keys</li><li>Elytra</li><li>Spawners</li><li>Spawn eggs</li><li>Nether stars</li><li>Dragon eggs</li><li>Player heads</li><li>Enchanted golden apples</li></ul>
+    <p>These are the things you have to earn, so they can't be copied. If one is hiding in a shulker, the copy comes out without it.</p>
+  </div>
+</div></section>
+
+<section class="band" id="hearts"><div class="in">
+  <div class="beat">
+    <div>
+      <h2>Every kill takes a heart.</h2>
+      <p class="lead">When a player kills you, your health bar shrinks by one heart. They pick it up as an item and add it to theirs.</p>
+      <ul class="life">
+        <li><h3>Run out and you land in Limbo</h3><p>You aren't banned. After 45 active minutes you come back with 3 hearts.</p></li>
+        <li><h3>Get out early</h3><p>Finishing the Limbo parkour takes 5 minutes off. A friend with a Heart of Revival can free you right away.</p></li>
+        <li><h3>Hearts are items too</h3><p>Take them out with <code>/withdrawheart</code> to trade, gift or stash.</p></li>
+      </ul>
+    </div>
+    <canvas id="heart" aria-hidden="true"></canvas>
+  </div>
+  <div class="row" id="row"></div>
+</div></section>
+
+<section class="band" id="fights"><div class="in">
+  <h2>Pick your fight.</h2>
+  <ul class="fights">
+    <li><h3>Ranked duels</h3><p>Queue with <code>/ranked</code> and get matched by Elo. You bring your own gear and lose nothing but rating.</p><strong>Start at 800 Elo</strong></li>
+    <li><h3>King of the Hill</h3><p>Runs every 2 hours. Hold the zone for 3 minutes, alone or with your team. <b id="koth"></b></p><strong>250 shards + a heart</strong></li>
+    <li><h3>Sumo, spleef, last man standing</h3><p>Part of the event rotation. Join with <code>/events join</code>. Nobody really dies.</p><strong>300 shards + 1 credit</strong></li>
+    <li><h3>The Hollow King</h3><p>A world boss whose health grows with the number of players online.</p><strong>2,000 shards, split by damage</strong></li>
+    <li><h3>Bounties</h3><p>Put a price on someone with <code>/bounty</code>. Long killstreaks earn one from the server.</p><strong>Paid on the kill</strong></li>
+    <li><h3>Team wars</h3><p>Score points with your team all week, level it up and buy upgrades from the team bank.</p><strong>Top 3 teams paid weekly</strong></li>
+    <li><h3>Mosh pit</h3><p>The free-for-all arena. Type <code>/mosh</code> and start swinging.</p><strong>Always open</strong></li>
+  </ul>
+</div></section>
+
+<section class="band look" id="look"><div class="in">
+  <div><h2>Take a look inside.</h2><p class="lead">This is the enchanter's room. Bring gear you want to keep, then take it to the reforger to reroll its stats.</p></div>
+  <figure><img src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"><figcaption>The reforger, at the end of the hall</figcaption></figure>
+</div></section>
+
+<section id="relics">
+  <div class="top">
+    <div><h2>Thirty relics. Five on offer.</h2><p class="lead">The Relic Keeper swaps stock every 6 hours and takes hearts, money, shards and Cursed Fragments. Find the shop with <code>/relics</code>.</p><div class="stock" id="stock" hidden></div></div>
+    <div class="arrows"><button class="btn alt" id="prev" aria-label="Previous relics">←</button><button class="btn alt" id="next" aria-label="More relics">→</button></div>
+  </div>
+  <ul class="relics" id="rail" tabindex="0" aria-label="Some of the relics"></ul>
+</section>
+
+<section class="band" id="leaderboards"><div class="in">
+  <h2>Who runs the server.</h2>
+  <p class="soon" id="soon">Leaderboards and player lookup go live when the server opens. Everyone starts from zero.</p>
+  <div id="live" hidden>
+    <form class="find" id="find"><input id="who" list="names" placeholder="Player name" aria-label="Player name" autocomplete="off" maxlength="20"><datalist id="names"></datalist><button class="btn">Look up</button></form>
+    <div id="card" aria-live="polite"></div>
+    <div class="tabs" id="tabs"></div>
+    <ol class="board" id="board"></ol>
+  </div>
+</div></section>
+
+<section class="band" id="advent"><div class="in">
+  <h2>Eight doors until Christmas.</h2>
+  <p class="lead">A new door opens every day from December 18 to 25, with crate keys and shards inside. Missed one? They all stay open until the end of the 25th. Use <code>/advent</code>.</p>
+  <ol class="doors" id="doors"></ol>
+</div></section>
+
+<section class="band" id="ranks"><div class="in">
+  <h2>Ranks dupe more at once.</h2>
+  <p class="lead">Each rank includes everything in the ones before it. Buy them in game with credits through <code>/store</code>.</p>
+  <ul class="ranks" id="rankList"><li class="head"><span>Rank</span><span>Copies per /dupe</span><span>Also adds</span><span>Credits</span></li></ul>
+  <div class="after"><p>You can earn credits by playing too. PvP event wins and the top 3 weekly spots for kills and playtime pay them out.</p><a class="btn alt" href="https://shop.tebex.io">Get credits</a></div>
+</div></section>
+
+<section class="band" id="news"><div class="in">
+  <h2>What's new.</h2>
+  <ol class="news" id="newsList"></ol>
+</div></section>
+
+<section class="band" id="join"><div class="in">
+  <h2>Your first ten minutes.</h2>
+  <ol class="steps">
+    <li><h3>Connect</h3><p>Open Minecraft Java, choose Multiplayer, then Add Server, and paste the address below.</p></li>
+    <li><h3>Use your protection</h3><p>Other players can't hurt you for your first 30 minutes. Hitting someone ends it early.</p></li>
+    <li><h3>Get out there</h3><p>You spawn with a starter kit. Run <code>/rtp</code> to land somewhere random in the wild.</p></li>
+    <li><h3>Multiply</h3><p>Find one good item, <code>/dupe</code> it, and share copies with your <code>/team</code>.</p></li>
+  </ol>
+  <div class="cta"><div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div><a class="btn alt" href="https://discord.gg/eqDdFwuCNQ">Join the Discord</a></div>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details open><summary>When does it open?</summary><p>Friday, December 18 at 5 PM PST. The countdown at the top of this page runs to that moment wherever you are.</p></details>
+    <details><summary>Can I join on Bedrock?</summary><p>No, Dedupes is for Minecraft Java.</p></details>
+    <details><summary>Which version do I need?</summary><p>The server runs 26.3, and that plays best. Most other Java versions can join as well.</p></details>
+    <details><summary>Won't I get banned for duping?</summary><p>Not for using <code>/dupe</code>, that's the whole point. Finding a way around the list of items that can't be duped is a 14 day ban.</p></details>
+    <details><summary>What do I lose when I die?</summary><p>Your items, plus one heart if a player killed you. Only your killer and their team can pick up the drops for the first 15 seconds. MVP+ and above keep their inventory, unless they log out mid-fight.</p></details>
+    <details><summary>Is crystal PvP allowed?</summary><p>Yes. Crystals and respawn anchors are both fine, and the kill counts for whoever placed them.</p></details>
+    <details><summary>Can I get a rank without paying?</summary><p>Yes. Ranks cost credits, and you can earn those from PvP events, weekly leaderboards, some achievements and the advent doors.</p></details>
+    <details><summary>Someone is cheating. What do I do?</summary><p>Use <code>/report</code> in game. If you think you were banned by mistake, message the staff on <a href="https://discord.gg/eqDdFwuCNQ">Discord</a>.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+  <h2>Rules</h2>
+  <div class="rules" id="ruleList"></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <a href="https://discord.gg/eqDdFwuCNQ">Discord</a><a href="https://shop.tebex.io">Store</a><a href="https://bit.ly/dupestaffapp">Apply for staff</a><a href="#rules">Rules</a><a href="#top">Back to top</a>
+  <p>Dedupes is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- pixel art: o outline, w shine, l light, m mid, d dark, h/b handle, s string ---------- */
+const ART={
+sword:`.............ooo
+............owlo
+...........owlmo
+..........owlmo.
+.........owlmo..
+........owlmo...
+.......owlmo....
+..oo..owlmo.....
+..odoowlmo......
+...odomlo.......
+...oddoo........
+....oddo........
+..hbo.odo.......
+.hbo...oo.......
+hbo.............
+oo..............`,
+heart:`.oo...oo.
+owlo.ommo
+olmmommmo
+ommmmmmmo
+ommmmmmdo
+.ommmmdo.
+..ommdo..
+...odo...
+....o....`,
+flame:`.....o......
+.....oo.....
+....omo..o..
+...ommo.oo..
+..ommmmoomo.
+.ommlmmmmmo.
+.omllmmlmmo.
+ommlwllllmmo
+ommlwwwllmmo
+.omllwwllmo.
+..ommllmmo..
+...oooooo...`,
+bow:`.....ooooo..
+...oollmo.s.
+..olmoo..s..
+.olmo...s...
+.omo...s....
+olmo..s.....
+omo..s......
+olo.s.......
+omos........
+olo.........`,
+helm:`............
+...oooooo...
+..ollllmmo..
+.olwlllmmmo.
+.olwllmmmmo.
+.ollllmmmdo.
+.ollmmmmmdo.
+.olmoooodmo.
+.olmo..omdo.
+.olmo..omdo.
+.oooo..oooo.
+............`,
+bell:`.....oo.....
+....owlo....
+...owlmmo...
+...olmmmo...
+..owlmmmmo..
+..olllmmmo..
+..olmmmmmo..
+.owlmmmmmmo.
+.ollllmmmmo.
+oooooooooooo
+....ommo....
+.....oo.....`,
+feather:`........ooo.
+......oowlo.
+.....owwlmo.
+....owwlmmo.
+...owwlmmo..
+...owlmlmo..
+..owlmlmo...
+..olmlmo....
+..omlmo.....
+..olmo......
+.olo........
+oo..........`,
+orb:`....oooo....
+..oolllloo..
+.olwwllmmmo.
+.olwwlmmmmo.
+ollllmmmmmdo
+olllmmmmmmdo
+ollmmmmmmddo
+olmmmmmmmddo
+.ommmmmmddo.
+.ommmmddddo.
+..oodddddo..
+....oooo....`,
+eye:`....oooo....
+..oolllloo..
+.ollllmmmmo.
+.ollmoommmo.
+ollmowoommdo
+olmoowooommo
+olmooooommdo
+ollmoooommdo
+.olmmoommdo.
+.ommmmmmddo.
+..oomdddoo..
+....oooo....`};
+const DIA={o:'#0a4561',w:'#e2fcff',l:'#7be8ff',m:'#2fb2e3',d:'#1a7ca6',h:'#8f5f38',b:'#5d3a1e'};
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const ramp=c=>({o:mix(c,'#000000',.72),w:mix(c,'#ffffff',.82),l:mix(c,'#ffffff',.38),m:c,d:mix(c,'#000000',.35),h:'#5a4a52',b:'#352a31',s:'#dfe6ea'});
+function px(name,pal){
+  const rows=ART[name].split('\n'),c=document.createElement('canvas'),n=Math.max(rows.length,rows[0].length);
+  c.width=c.height=n;const g=c.getContext('2d');
+  rows.forEach((r,y)=>[...r].forEach((k,x)=>{if(pal[k]){g.fillStyle=pal[k];g.fillRect(x,y,1,1)}}));
+  return c.toDataURL();
+}
+$('#mark').src=px('sword',DIA);
+
+/* ---------- opening countdown: Dec 18 2026, 5 PM PST ---------- */
+const OPENS=Date.UTC(2026,11,19,1), today=new Date();
+function tick(){
+  const s=Math.ceil((OPENS-Date.now())/1000);
+  $('#clock').hidden=s<=0;
+  if(s<=0){$('#opens').textContent='Open now';$('#soon').textContent='Leaderboards are on their way. Check back in a few minutes.';return}
+  $('#clock').innerHTML=[[Math.floor(s/86400),'days'],[Math.floor(s/3600)%24,'hours'],[Math.floor(s/60)%60,'minutes'],[s%60,'seconds']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b>${l}</div>`).join('');
+  setTimeout(tick,1000);
+}
+tick();
+
+/* ---------- players online, from Minehut ---------- */
+async function players(){
+  try{
+    const v=(await (await fetch('https://api.minehut.com/server/dedupes?byName=true')).json()).server, c=Number(v.playerCount)||0;
+    $('#online').textContent=v.online?(c===1?'1 player online':c+' players online'):'';
+  }catch{$('#online').textContent=''}
+}
+players();setInterval(players,60000);
+
+/* ---------- copy ---------- */
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText('dedupes.minehut.gg');b.textContent='Copied'}
+  catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy IP',1800);
+});
+
+/* ---------- heart scale ---------- */
+const FULL=px('heart',ramp('#ff3348')), EMPTY=px('heart',{o:'#5a1d27',w:'#1d080c',l:'#1d080c',m:'#1d080c',d:'#1d080c'});
+$('#row').innerHTML=Array.from({length:20},(_,i)=>`<img alt="" src="${i<10?FULL:EMPTY}">`).join('')
+ +[[3,'back from Limbo',3,9],[10,'where you start',10,17],[20,'the most',17,21]].map(([n,t,a,b])=>`<div${n===20?' style="grid-column:17/21;text-align:right"':` style="grid-column:${a}/${b}"`}><b>${n}</b>${t}</div>`).join('');
+
+/* ---------- relics ---------- */
+$('#rail').innerHTML=[
+ ['Bloodfang','Legendary','#e0364f','sword','Heals you for 25% of the damage you deal.'],
+ ['Gravity Orb','Epic','#6b4be6','orb','Pulls in players within 40 blocks and lifts every mob in range.'],
+ ['Phoenix Ember','Mythic','#ff9a3c','flame','A hit that would kill you leaves you at 4 hearts. Used up when it saves you.'],
+ ['Phantom Feather','Rare','#b9f3ff','feather','Dash where you look, with no fall damage for 4 seconds after.'],
+ ['Crimson Crown','Legendary','#c2183c','helm','Night Vision while worn. Blindness and Darkness can\'t touch you.'],
+ ['Void Eye','Epic','#2fd6a3','eye','Teleport up to 8 blocks forward. Walls stop you.'],
+ ['Doom Bell','Epic','#d8a23a','bell','Enemies within 8 blocks glow and get Weakness for 6 seconds.'],
+ ['Umbral Bow','Epic','#8a76a0','bow','Arrows give Blindness and Darkness for 4 seconds.']
+].map(([n,r,c,a,t])=>`<li style="--c:${c}"><img alt="" src="${px(a,ramp(c))}"><small>${r}</small><h3>${n}</h3><p>${t}</p></li>`).join('');
+const slide=d=>$('#rail').scrollBy({left:d*304,behavior:calm?'auto':'smooth'});
+$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);
+$('#rail').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();slide(d)}};
+
+/* ---------- live data from server/web-export.sk ---------- */
+// paste the URL that /webexport shows in game
+const DATA='';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const face=u=>/^[0-9a-f-]{32,36}$/i.test(u)?`<img alt="" loading="lazy" src="https://mc-heads.net/avatar/${u}/72">`:'';
+const until=t=>{const m=Math.max(1,Math.round((t*1000-Date.now())/6e4));return m>=60?`${Math.floor(m/60)}h ${m%60}m`:m+'m'};
+const BOARDS=[['kills','Kills'],['elo','Elo'],['hearts','Hearts'],['teams','Team wars'],['balance','Balance'],['playtime','Playtime'],['week_kills','Kills this week']];
+let D=null, tab='kills';
+function boards(){
+  $('#tabs').innerHTML=BOARDS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${l}</button>`).join('');
+  const rows=D.boards[tab]||[];
+  $('#board').innerHTML=rows.map((r,i)=>`<li><i>${i+1}</i>${face(r.uuid)}<span>${esc(r.name)}</span><b>${esc(r.value)}</b></li>`).join('')||'<li><span>Nobody yet. Go and take first place.</span></li>';
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;boards();$(`#tabs [data-k=${tab}]`).focus()}};
+$('#find').onsubmit=e=>{
+  e.preventDefault();
+  const q=$('#who').value.trim().toLowerCase(), p=q&&D.players.find(p=>p.name.toLowerCase()===q);
+  if(!q)return;
+  if(!p){$('#card').textContent='No player with that name on the list. New players show up after a few minutes of playing.';return}
+  const kd=(p.kills/Math.max(1,p.deaths)).toFixed(2);
+  $('#card').innerHTML=`<div class="card">${face(p.uuid)}<h3>${esc(p.name)}<small>${p.team?'Team '+esc(p.team):'No team'}</small></h3>${[[p.hearts,'hearts'],[p.kills,'kills'],[p.deaths,'deaths'],[kd,'K/D'],[p.elo,'Elo'],[p.playtime,'played']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>`;
+};
+function timers(){
+  const k=D.koth, r=D.relics, now=Date.now()/1000;
+  $('#koth').textContent=k.running==='true'?'Happening right now.':k.next>now?`Next one in ${until(k.next)}.`:'';
+  $('#stock').hidden=!(r.ends>now&&r.stock.length);
+  if(r.ends>now)$('#stock').innerHTML='<span>On offer now:</span>'+r.stock.map(x=>esc(x.name)).join(', ')+`<span>New stock in ${until(r.ends)}</span>`;
+}
+async function live(){
+  try{
+    // the raw gist is cached for 5 minutes, so ask for a new copy that often
+    D=await (await fetch(DATA+'?t='+Math.floor(Date.now()/3e5))).json();
+    $('#soon').hidden=true;$('#live').hidden=false;
+    $('#names').innerHTML=D.players.map(p=>`<option value="${esc(p.name)}">`).join('');
+    boards();timers();
+  }catch{}
+}
+if(DATA){live();setInterval(live,3e5);setInterval(()=>D&&timers(),3e4)}
+
+/* ---------- news, newest first ---------- */
+$('#newsList').innerHTML=[
+ ['December 14','Ranked duels','Queue with /ranked and fight players near your Elo. Everyone starts at 800, and your first 10 matches count for more. See where you stand in /lb.'],
+ ['December 10','Advent doors and arrow trails','Eight daily doors in /advent from opening day to Christmas. Arrows, tridents and pearls can now leave one of 14 trails with /ptrails. You can also /ignore players and /reply to messages.'],
+ ['December 8','Limbo and new player protection','Losing your last heart sends you to Limbo and no longer bans you. New players get 30 minutes where nobody can hurt them.'],
+ ['December 5','A new shop, a boss and PvP events','/shop and /sell are rebuilt from scratch. The Hollow King arrives, sumo, spleef and last man standing join the event rotation, and teams can level up and buy upgrades.'],
+ ['December 4','The Relic Keeper','30 relics with their own abilities, five on offer at a time. Every player kill drops a Cursed Fragment to help pay for them.']
+].map(([d,h,t])=>`<li><time>${d}</time><h3>${h}</h3><p>${t.replace(/(^|\s)(\/[a-z]+)/g,'$1<code>$2</code>')}</p></li>`).join('');
+
+/* ---------- advent ---------- */
+$('#doors').innerHTML=Array.from({length:8},(_,i)=>`<li class="${today>=new Date(2026,11,18+i)?'open':''}"><span>${18+i}</span></li>`).join('');
+
+/* ---------- ranks ---------- */
+$('#rankList').innerHTML+=[
+ ['VIP','#55ff55',12,500,'/craft, /anvil and /furnace anywhere, hub flight'],
+ ['VIP+','#d9ff4a',15,1000,'Keep your XP on death, 2 more team slots'],
+ ['MVP','#55ffff',20,2000,'Nicknames, 3 ender chest pages'],
+ ['MVP+','#ffe135',25,3500,'Keep your inventory on death'],
+ ['Legend','#ffb800',30,6000,'5 ender chest pages, 20 auction listings'],
+ ['Legend+','#ff9f1c',40,9000,'No /tpa cooldown, instant warps'],
+ ['Immortal','#ff4fd8',50,15000,'10 bonus shards per kill, 30 auction listings']
+].map(([n,c,d,p,t])=>`<li style="--c:${c};--n:${d}"><h3>${n}</h3><div class="bar"><i></i>${d}</div><p>${t}</p><strong>${p.toLocaleString('en-US')}</strong></li>`).join('');
+
+/* ---------- rules ---------- */
+$('#ruleList').innerHTML=[
+ ['Serious','#ff6b79',[['No hacked clients','Permanent IP ban'],['No ban bypassing on alts','30 day ban'],['No duping blacklisted items','14 day ban']]],
+ ['Gameplay','#ffd54a',[['No spawn killing','1 day ban'],['No TPA trapping','1 day ban'],['No farming hearts with alts','14 day ban'],['No exploiting bugs','7 day ban'],['Listen to staff','2 day ban']]],
+ ['Chat and conduct','#7ad9ff',[['Be respectful','Warning to 3 day mute'],['Be kind','1 hour mute'],['No spamming','Warning to 3 day mute'],['No begging','1 day mute'],['Use common sense','Warning to 1 day ban']]]
+].map(([h,c,r])=>`<div style="--c:${c}"><h3>${h}</h3><ul>${r.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
+
+/* ---------- 3D ---------- */
+const lerp=(a,b,t)=>a+(b-a)*t;
+// shared setup: renderer, lights, resize, and drawing only while on screen
+function stage(cv,fov,lights,draw){
+  const T=THREE, R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true}), S=new T.Scene(), cam=new T.PerspectiveCamera(fov,1,.1,120);
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
+  lights.forEach(([c,i,x,y,z])=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l)});
+  const o={S,cam,W:1,H:1,last:0,paint(t){const dt=Math.min(.033,(t-o.last)/1000)||.016;o.last=t;draw(o,calm?1.2:t/1000,dt);R.render(S,cam)}};
+  o.start=()=>{
+    const sizer=new ResizeObserver(()=>{o.W=cv.clientWidth;o.H=cv.clientHeight;R.setSize(o.W,o.H,false);cam.aspect=o.W/o.H;cam.updateProjectionMatrix();o.paint(o.last)});sizer.observe(cv);
+    if(calm)return;
+    let seen=false;
+    const watch=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});watch.observe(cv);
+    const loop=t=>{if(seen)o.paint(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+  };
+  return o;
+}
+
+let n=8, redraw=()=>{};
+$('#dupeBtn').onclick=()=>{
+  n=n>=64?1:n*2;
+  $('#count').textContent=n===1?'1 sword':n===64?'64 swords, a full stack':n+' swords';
+  $('#dupeBtn').textContent=n===64?'/clear':'/dupe';
+  redraw();
+};
+try{
+  const T=THREE, O=new T.Object3D();
+  // one sword = one merged geometry of small cubes, instanced 64 times
+  const P=[],N=[],C=[],box=new T.BoxGeometry(.95,.95,1.15).toNonIndexed(), col=new T.Color();
+  ART.sword.split('\n').forEach((r,y)=>[...r].forEach((k,x)=>{
+    if(k==='.')return;
+    col.set(DIA[k]).convertSRGBToLinear();
+    for(let i=0;i<box.attributes.position.count;i++){
+      P.push(box.attributes.position.getX(i)+x-7.5,box.attributes.position.getY(i)+7.5-y,box.attributes.position.getZ(i));
+      N.push(box.attributes.normal.getX(i),box.attributes.normal.getY(i),box.attributes.normal.getZ(i));
+      C.push(col.r,col.g,col.b);
+    }
+  }));
+  const G=new T.BufferGeometry();
+  [['position',P],['normal',N],['color',C]].forEach(([k,a])=>G.setAttribute(k,new T.Float32BufferAttribute(a,3)));
+  const M=new T.InstancedMesh(G,new T.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.25}),64);
+  M.frustumCulled=false;
+  // slot 0 is the original in front, copies spiral out behind it
+  const slot=Array.from({length:64},(_,i)=>{
+    if(!i)return{x:0,y:0,z:0,s:.46,r:0};
+    const a=i*2.39996+.6, d=2.3+Math.sqrt(i)*1.35;
+    return{x:Math.cos(a)*d*1.15,y:Math.sin(a)*d*.8,z:-2.5-i*.3,s:.2+.08*((i*7)%5)/4,r:((i*13)%17)/17*1.6-.8};
+  });
+  const st=slot.map((s,i)=>({k:i<n?1:0,v:0}));
+  let mx=0,my=0,cx=0,cy=0;
+  const swords=stage($('#scene'),34,[['#ffffff',1.7,-4,7,9],['#37bff8',1.6,8,3,-5],['#ff3348',1.5,2,-8,3]],(o,time,dt)=>{
+    const narrow=o.W<=960;
+    st.forEach((q,i)=>{
+      const goal=i<n?1:0;
+      if(calm)q.k=goal;else{q.v+=((goal-q.k)*70-q.v*11)*dt;q.k+=q.v*dt}
+      const s=slot[i],k=Math.max(0,q.k);
+      O.position.set(s.x*k,s.y*k+Math.sin(time*.9+i)*.14,s.z*k);
+      O.rotation.set(Math.sin(time*.5+i)*.12+.08,Math.sin(time*.55+i*1.7)*.5-.35,s.r*k);
+      O.scale.setScalar(Math.max(.0001,s.s*Math.min(1.25,k)));
+      O.updateMatrix();M.setMatrixAt(i,O.matrix);
+    });
+    M.instanceMatrix.needsUpdate=true;
+    cx=lerp(cx,mx,.05);cy=lerp(cy,my,.05);
+    M.position.set(narrow?0:Math.min(4.6,o.W/o.H*2.5),narrow?.5:.3,0);
+    o.cam.position.set(cx*1.4,-cy*.9,narrow?19:17);o.cam.lookAt(0,0,-3);
+  });
+  swords.S.fog=new T.Fog('#01070b',17,44);
+  swords.S.add(new T.HemisphereLight('#bfeaff','#14060a',.75),M);
+  swords.start();
+  redraw=()=>calm&&swords.paint(0);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+
+  // the heart: the outer shell of a voxelised 3D heart. It beats, and cubes scatter away from the pointer
+  const inside=(x,y,z)=>{const X=x/11,Y=y/11+.14+Math.max(0,.3-Math.abs(x)/11)*.9*(y>0),Z=z/10,a=X*X+2.25*Z*Z+Y*Y-1;return a*a*a-X*X*Y*Y*Y-.1125*Z*Z*Y*Y*Y<=0};
+  const vox=[];
+  for(let x=-14;x<=14;x++)for(let y=-14;y<=14;y++)for(let z=-9;z<=9;z++)
+    if(inside(x,y,z)&&!(inside(x+1,y,z)&&inside(x-1,y,z)&&inside(x,y+1,z)&&inside(x,y-1,z)&&inside(x,y,z+1)&&inside(x,y,z-1))){
+      const r=Math.hypot(x,y,z)||1;vox.push({x,y,z,r,o:0,v:0,h:Math.abs(Math.sin(x*12.9+y*78.2+z*37.7)*43758.5)%1});
+    }
+  const Q=new T.InstancedMesh(new T.BoxGeometry(.93,.93,.93),new T.MeshStandardMaterial({roughness:.3,metalness:.15}),vox.length);
+  Q.frustumCulled=false;
+  vox.forEach((c,i)=>{
+    const shine=Math.hypot(c.x+6,c.y-6)<2.6&&c.z>1;
+    Q.setColorAt(i,col.set(shine?mix('#ff8f9b','#ffe3e6',c.h):mix('#8f0014','#e8122c',c.h)).convertSRGBToLinear());
+  });
+  const ray=new T.Raycaster(), plane=new T.Plane(new T.Vector3(0,0,1),-5), hit=new T.Vector3(), aim=new T.Vector2();
+  let near=false;
+  const hc=$('#heart');
+  hc.addEventListener('pointermove',e=>{const b=hc.getBoundingClientRect();aim.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);near=true});
+  hc.addEventListener('pointerleave',()=>near=false);hc.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')near=false});
+  // two quick thumps, then a rest
+  const thump=t=>{t=((t%1.25)+1.25)%1.25;const f=d=>d<0?0:Math.exp(-d*9)*Math.min(1,d*22);return f(t)+.6*f(t-.27)};
+  const beat=stage(hc,32,[['#ffffff',1.25,-7,9,7],['#ff5a6c',.9,-9,-4,-3],['#37bff8',2.2,10,-3,-5]],(o,time,dt)=>{
+    Q.rotation.set(.06+Math.sin(time*.4)*.05,Math.sin(time*.45)*.42,0);Q.updateMatrixWorld();
+    if(near){ray.setFromCamera(aim,o.cam);ray.ray.intersectPlane(plane,hit);Q.worldToLocal(hit)}
+    vox.forEach((c,i)=>{
+      const d=near?Math.hypot(c.x-hit.x,c.y-hit.y,(c.z-hit.z)*.7):99, goal=d<7?(7-d)*(.5+c.h):0;
+      if(calm)c.o=0;else{c.v+=((goal-c.o)*60-c.v*9)*dt;c.o+=c.v*dt}
+      const g=calm?1:1+.11*thump(time-c.r*.012), k=g+c.o/c.r;
+      O.position.set(c.x*k,c.y*k,c.z*k);O.rotation.set(c.o*c.h*.5,c.o*.3,0);O.scale.setScalar(1);
+      O.updateMatrix();Q.setMatrixAt(i,O.matrix);
+    });
+    Q.instanceMatrix.needsUpdate=true;
+    o.cam.position.set(0,0,54/Math.min(1,o.W/o.H*1.05));o.cam.lookAt(0,.6,0);
+  });
+  beat.S.add(new T.HemisphereLight('#ffb9c0','#150206',.45),Q);
+  beat.start();
+}catch(e){
+  $('#still').src=px('sword',DIA);$('#still').style.display='block';$('.dupe').style.display='none';$('#heart').style.display='none';
+}
+}
+</script>
+</body>
+</html>
