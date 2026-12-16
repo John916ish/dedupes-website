@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dedupes lifesteal server</title>
-<meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel diamond sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, relics, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
+<meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel iron sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, relics, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
 <meta name="description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
@@ -499,7 +499,7 @@ ollmoooommdo
 .ommmmmmddo.
 ..oomdddoo..
 ....oooo....`};
-const DIA={o:'#0a4561',w:'#e2fcff',l:'#7be8ff',m:'#2fb2e3',d:'#1a7ca6',h:'#8f5f38',b:'#5d3a1e'};
+const IRON={o:'#34383d',w:'#f4f6f8',l:'#b9bec3',m:'#878d93',d:'#62686e',h:'#80552f',b:'#5d3a1e'};
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 const ramp=c=>({o:mix(c,'#000000',.72),w:mix(c,'#ffffff',.82),l:mix(c,'#ffffff',.38),m:c,d:mix(c,'#000000',.35),h:'#5a4a52',b:'#352a31',s:'#dfe6ea'});
 function px(name,pal){
@@ -508,7 +508,7 @@ function px(name,pal){
   rows.forEach((r,y)=>[...r].forEach((k,x)=>{if(pal[k]){g.fillStyle=pal[k];g.fillRect(x,y,1,1)}}));
   return c.toDataURL();
 }
-$('#mark').src=px('sword',DIA);
+$('#mark').src=px('sword',IRON);
 
 /* ---------- opening countdown: Dec 18 2026, 5 PM PST ---------- */
 const OPENS=Date.UTC(2026,11,19,1), today=new Date();
@@ -687,7 +687,7 @@ try{
   const P=[],N=[],C=[],box=new T.BoxGeometry(.95,.95,1.15).toNonIndexed(), col=new T.Color();
   ART.sword.split('\n').forEach((r,y)=>[...r].forEach((k,x)=>{
     if(k==='.')return;
-    col.set(DIA[k]).convertSRGBToLinear();
+    col.set(IRON[k]).convertSRGBToLinear();
     for(let i=0;i<box.attributes.position.count;i++){
       P.push(box.attributes.position.getX(i)+x-7.5,box.attributes.position.getY(i)+7.5-y,box.attributes.position.getZ(i));
       N.push(box.attributes.normal.getX(i),box.attributes.normal.getY(i),box.attributes.normal.getZ(i));
@@ -715,7 +715,7 @@ try{
   ].map(([x,y,z,s,r])=>({x,y,z,s,r}));
   const st=slot.map((s,i)=>({k:i<n?1:0,v:0}));
   let mx=0,my=0,cx=0,cy=0;
-  const swords=stage($('#scene'),34,[['#ffffff',1.7,-4,7,9],['#37bff8',1.6,8,3,-5],['#ff3348',1.5,2,-8,3]],(o,time,dt)=>{
+  const swords=stage($('#scene'),34,[['#ffffff',1.7,-4,7,9],['#37bff8',1.6,8,3,-5],['#9cc4de',.5,2,-8,3]],(o,time,dt)=>{
     const narrow=o.W<=960;
     st.forEach((q,i)=>{
       const goal=i<n?1:0;
@@ -773,7 +773,7 @@ try{
   beat.S.add(new T.HemisphereLight('#ffb9c0','#150206',.45),Q);
   beat.start();
 }catch(e){
-  $('#still').src=px('sword',DIA);$('#still').style.display='block';$('.dupe').style.display='none';$('#heart').style.display='none';
+  $('#still').src=px('sword',IRON);$('#still').style.display='block';$('.dupe').style.display='none';$('#heart').style.display='none';
 }
 }
 </script>
