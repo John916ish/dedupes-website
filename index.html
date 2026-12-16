@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dedupes lifesteal server</title>
-<meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel iron sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, relics, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
+<meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel iron sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
 <meta name="description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
@@ -108,20 +108,6 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .look figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #000}
 .look figcaption{margin-top:10px;color:#d5c6b8;font-size:15px}
 .look .lead{color:#e6d9cc}
-
-/* relics */
-.stock{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-weight:700}
-.stock span{color:var(--dim);font-weight:500}
-#relics{padding-block:clamp(40px,6vw,80px)}
-.top{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:0 max(5vw,20px,(100vw - 1240px)/2)}
-.arrows{display:flex;gap:8px}
-.arrows .btn{width:48px;padding:0;font-size:22px}
-.relics{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding:0 max(5vw,20px,(100vw - 1240px)/2) 20px;scroll-padding-left:max(5vw,20px,(100vw - 1240px)/2);scrollbar-color:#333b42 #000;scrollbar-width:thin}
-.relics li{flex:0 0 min(290px,78vw);scroll-snap-align:start;border-radius:12px;padding:26px;background:radial-gradient(90% 60% at 50% 27%,color-mix(in srgb,var(--c) 42%,#000),#0a0c0f 100%)}
-.relics img{display:block;width:150px;height:150px;margin:6px auto 30px;filter:drop-shadow(0 14px 14px #000a);transition:transform .25s}
-.relics li:hover img{transform:translateY(-8px) rotate(-5deg)}
-.relics small{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 62%,#fff)}
-.relics p{margin-top:8px;color:#b6c0c8;font-size:16px}
 
 /* leaderboards */
 .find{display:flex;gap:10px;margin-top:36px;max-width:560px}
@@ -238,7 +224,6 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   tbody th{white-space:normal;width:124px;min-width:124px;line-height:1.3;overflow-wrap:normal}
   .row{grid-template-columns:repeat(20,minmax(0,1fr))}.row div{font-size:13px;line-height:1.3}
   .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .arrows{display:none}
 }
 @media(max-width:480px){.steps,.fights li{grid-template-columns:minmax(0,1fr)}.fights p{grid-row:auto}.fights strong{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -247,7 +232,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 <body>
 <header>
   <a class="logo" href="#top"><img id="mark" alt="" width="28" height="28">DEDUPES</a>
-  <nav aria-label="Sections"><a href="#dupe">Duping</a><a href="#hearts">Hearts</a><a href="#fights">Fights</a><a href="#relics">Relics</a><a href="#leaderboards">Leaderboards</a><a href="#ranks">Ranks</a><a href="#news">News</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Sections"><a href="#dupe">Duping</a><a href="#hearts">Hearts</a><a href="#fights">Fights</a><a href="#leaderboards">Leaderboards</a><a href="#ranks">Ranks</a><a href="#news">News</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#join">Join</a>
 </header>
 
@@ -271,7 +256,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <p class="lead">Hold almost any item and run <code>/dupe 10</code>. Every player gets up to 10 copies per command, and ranks raise that to 50. Full shulkers and bundles work too.</p>
   </div>
   <div>
-    <ul class="no" aria-label="Items that cannot be duped"><li>Hearts</li><li>Relics</li><li>Crate keys</li><li>Elytra</li><li>Spawners</li><li>Spawn eggs</li><li>Nether stars</li><li>Dragon eggs</li><li>Player heads</li><li>Enchanted golden apples</li></ul>
+    <ul class="no" aria-label="Items that cannot be duped"><li>Hearts</li><li>Crate keys</li><li>Elytra</li><li>Spawners</li><li>Spawn eggs</li><li>Nether stars</li><li>Dragon eggs</li><li>Player heads</li><li>Enchanted golden apples</li></ul>
     <p>These are the things you have to earn, so they can't be copied. If one is hiding in a shulker, the copy comes out without it.</p>
   </div>
 </div></section>
@@ -309,14 +294,6 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <div><h2>Take a look inside.</h2><p class="lead">This is the enchanter's room. Bring gear you want to keep, then take it to the reforger to reroll its stats.</p></div>
   <figure><img src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"><figcaption>The reforger, at the end of the hall</figcaption></figure>
 </div></section>
-
-<section id="relics">
-  <div class="top">
-    <div><h2>Thirty relics. Five on offer.</h2><p class="lead">The Relic Keeper swaps stock every 6 hours and takes hearts, money, shards and Cursed Fragments. Find the shop with <code>/relics</code>.</p><div class="stock" id="stock" hidden></div></div>
-    <div class="arrows"><button class="btn alt" id="prev" aria-label="Previous relics">←</button><button class="btn alt" id="next" aria-label="More relics">→</button></div>
-  </div>
-  <ul class="relics" id="rail" tabindex="0" aria-label="Some of the relics"></ul>
-</section>
 
 <section class="band" id="leaderboards"><div class="in">
   <h2>Who runs the server.</h2>
@@ -416,89 +393,7 @@ ommmmmmdo
 .ommmmdo.
 ..ommdo..
 ...odo...
-....o....`,
-flame:`.....o......
-.....oo.....
-....omo..o..
-...ommo.oo..
-..ommmmoomo.
-.ommlmmmmmo.
-.omllmmlmmo.
-ommlwllllmmo
-ommlwwwllmmo
-.omllwwllmo.
-..ommllmmo..
-...oooooo...`,
-bow:`.....ooooo..
-...oollmo.s.
-..olmoo..s..
-.olmo...s...
-.omo...s....
-olmo..s.....
-omo..s......
-olo.s.......
-omos........
-olo.........`,
-helm:`............
-...oooooo...
-..ollllmmo..
-.olwlllmmmo.
-.olwllmmmmo.
-.ollllmmmdo.
-.ollmmmmmdo.
-.olmoooodmo.
-.olmo..omdo.
-.olmo..omdo.
-.oooo..oooo.
-............`,
-bell:`.....oo.....
-....owlo....
-...owlmmo...
-...olmmmo...
-..owlmmmmo..
-..olllmmmo..
-..olmmmmmo..
-.owlmmmmmmo.
-.ollllmmmmo.
-oooooooooooo
-....ommo....
-.....oo.....`,
-feather:`........ooo.
-......oowlo.
-.....owwlmo.
-....owwlmmo.
-...owwlmmo..
-...owlmlmo..
-..owlmlmo...
-..olmlmo....
-..omlmo.....
-..olmo......
-.olo........
-oo..........`,
-orb:`....oooo....
-..oolllloo..
-.olwwllmmmo.
-.olwwlmmmmo.
-ollllmmmmmdo
-olllmmmmmmdo
-ollmmmmmmddo
-olmmmmmmmddo
-.ommmmmmddo.
-.ommmmddddo.
-..oodddddo..
-....oooo....`,
-eye:`....oooo....
-..oolllloo..
-.ollllmmmmo.
-.ollmoommmo.
-ollmowoommdo
-olmoowooommo
-olmooooommdo
-ollmoooommdo
-.olmmoommdo.
-.ommmmmmddo.
-..oomdddoo..
-....oooo....`};
+....o....`,};
 const IRON={o:'#34383d',w:'#f4f6f8',l:'#b9bec3',m:'#878d93',d:'#62686e',h:'#80552f',b:'#5d3a1e'};
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 const ramp=c=>({o:mix(c,'#000000',.72),w:mix(c,'#ffffff',.82),l:mix(c,'#ffffff',.38),m:c,d:mix(c,'#000000',.35),h:'#5a4a52',b:'#352a31',s:'#dfe6ea'});
@@ -547,21 +442,6 @@ const FULL=px('heart',ramp('#ff3348')), EMPTY=px('heart',{o:'#5a1d27',w:'#1d080c
 $('#row').innerHTML=Array.from({length:20},(_,i)=>`<img alt="" src="${i<10?FULL:EMPTY}">`).join('')
  +[[3,'back from Limbo',3,9],[10,'where you start',10,17],[20,'the most',17,21]].map(([n,t,a,b])=>`<div${n===20?' style="grid-column:17/21;text-align:right"':` style="grid-column:${a}/${b}"`}><b>${n}</b>${t}</div>`).join('');
 
-/* ---------- relics ---------- */
-$('#rail').innerHTML=[
- ['Bloodfang','Legendary','#e0364f','sword','Heals you for 25% of the damage you deal.'],
- ['Gravity Orb','Epic','#6b4be6','orb','Pulls in players within 40 blocks and lifts every mob in range.'],
- ['Phoenix Ember','Mythic','#ff9a3c','flame','A hit that would kill you leaves you at 4 hearts. Used up when it saves you.'],
- ['Phantom Feather','Rare','#b9f3ff','feather','Dash where you look, with no fall damage for 4 seconds after.'],
- ['Crimson Crown','Legendary','#c2183c','helm','Night Vision while worn. Blindness and Darkness can\'t touch you.'],
- ['Void Eye','Epic','#2fd6a3','eye','Teleport up to 8 blocks forward. Walls stop you.'],
- ['Doom Bell','Epic','#d8a23a','bell','Enemies within 8 blocks glow and get Weakness for 6 seconds.'],
- ['Umbral Bow','Epic','#8a76a0','bow','Arrows give Blindness and Darkness for 4 seconds.']
-].map(([n,r,c,a,t])=>`<li style="--c:${c}"><img alt="" src="${px(a,ramp(c))}"><small>${r}</small><h3>${n}</h3><p>${t}</p></li>`).join('');
-const slide=d=>$('#rail').scrollBy({left:d*304,behavior:calm?'auto':'smooth'});
-$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);
-$('#rail').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();slide(d)}};
-
 /* ---------- live data from server/web-export.sk ---------- */
 // paste the URL that /webexport shows in game
 const DATA='';
@@ -585,10 +465,8 @@ $('#find').onsubmit=e=>{
   $('#card').innerHTML=`<div class="card">${face(p.uuid)}<h3>${esc(p.name)}<small>${p.team?'Team '+esc(p.team):'No team'}</small></h3>${[[p.hearts,'hearts'],[p.kills,'kills'],[p.deaths,'deaths'],[kd,'K/D'],[p.elo,'Elo'],[p.playtime,'played']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>`;
 };
 function timers(){
-  const k=D.koth, r=D.relics, now=Date.now()/1000;
+  const k=D.koth, now=Date.now()/1000;
   $('#koth').textContent=k.running==='true'?'Happening right now.':k.next>now?`Next one in ${until(k.next)}.`:'';
-  $('#stock').hidden=!(r.ends>now&&r.stock.length);
-  if(r.ends>now)$('#stock').innerHTML='<span>On offer now:</span>'+r.stock.map(x=>esc(x.name)).join(', ')+`<span>New stock in ${until(r.ends)}</span>`;
 }
 async function live(){
   try{
@@ -606,8 +484,7 @@ $('#newsList').innerHTML=[
  ['December 14','Ranked duels','Queue with /ranked and fight players near your Elo. Everyone starts at 800, and your first 10 matches count for more. See where you stand in /lb.'],
  ['December 10','Advent doors and arrow trails','Eight daily doors in /advent from opening day to Christmas. Arrows, tridents and pearls can now leave one of 14 trails with /ptrails. You can also /ignore players and /reply to messages.'],
  ['December 8','Limbo and new player protection','Losing your last heart sends you to Limbo and no longer bans you. New players get 30 minutes where nobody can hurt them.'],
- ['December 5','A new shop, a boss and PvP events','/shop and /sell are rebuilt from scratch. The Hollow King arrives, sumo, spleef and last man standing join the event rotation, and teams can level up and buy upgrades.'],
- ['December 4','The Relic Keeper','30 relics with their own abilities, five on offer at a time. Every player kill drops a Cursed Fragment to help pay for them.']
+ ['December 5','A new shop, a boss and PvP events','/shop and /sell are rebuilt from scratch. The Hollow King arrives, sumo, spleef and last man standing join the event rotation, and teams can level up and buy upgrades.']
 ].map(([d,h,t])=>`<li><time>${d}</time><h3>${h}</h3><p>${t.replace(/(^|\s)(\/[a-z]+)/g,'$1<code>$2</code>')}</p></li>`).join('');
 
 /* ---------- advent ---------- */
