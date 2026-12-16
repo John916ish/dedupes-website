@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dedupes lifesteal server</title>
+<title>Dedupes</title>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel iron sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
 <meta name="description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,7 +32,7 @@ a{color:inherit}
 code{font:700 .94em "JetBrains Mono",Consolas,monospace;color:var(--cyan);white-space:nowrap}
 img{max-width:100%;image-rendering:pixelated}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.band{padding:clamp(72px,10vw,140px) max(5vw,20px)}
+.band{padding:clamp(60px,7vw,100px) max(5vw,20px)}
 .in{max-width:1240px;margin:auto}
 .lead{color:var(--dim);max-width:56ch;margin-top:18px;font-size:18px;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--cyan);color:#00131d;font:750 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}
@@ -75,11 +77,22 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .under{margin-top:14px!important;font-size:16px!important;min-height:25px}
 [hidden]{display:none!important}
 
-/* dupe */
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
-.no{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:clamp(24px,2.9vw,38px);font-weight:800;font-stretch:115%;line-height:1.25;letter-spacing:-.015em}
-.no li{color:#b3bec7;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
-.no+p{margin-top:24px;color:var(--dim);max-width:58ch}
+/* cards, shared by features, ranks, things to do, rules and FAQ */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.cards>li{display:flex;flex-direction:column;padding:26px;border-radius:12px;background:var(--panel)}
+.cards p{margin-top:10px;color:#b6c0c8;font-size:16px}
+.cards .wide{grid-column:span 2}
+#features{padding-top:24px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.three h3{font-size:26px;font-stretch:115%;font-weight:800}
+.three li:nth-child(1){background:radial-gradient(90% 80% at 100% 0,#0a3a50,var(--panel) 75%)}
+.three li:nth-child(2){background:radial-gradient(90% 80% at 100% 0,#4a0c16,var(--panel) 75%)}
+.three li:nth-child(3){background:radial-gradient(90% 80% at 100% 0,#443408,var(--panel) 75%)}
+.three div{display:flex;height:64px;margin-bottom:26px}
+.three img{height:64px;width:auto}.three img+img{margin-left:-22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.stats b{display:block;color:var(--ink);font-size:clamp(32px,4vw,52px);font-weight:850;font-stretch:125%;line-height:1.05;font-variant-numeric:tabular-nums}
+.stats li{color:var(--dim)}
 
 /* hearts */
 #hearts{background:linear-gradient(#000,#1c0307 30%,#1c0307 70%,#000)}
@@ -93,12 +106,10 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .row b{display:block;font-size:clamp(26px,3.6vw,44px);font-weight:850;font-stretch:125%;line-height:1.05;color:var(--red)}
 .row .end{direction:rtl}
 
-/* fights */
-.fights{margin-top:48px;border-top:1px solid var(--line)}
-.fights li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
-.fights h3{font-size:clamp(23px,2.5vw,32px);font-stretch:115%;font-weight:800;letter-spacing:-.015em}
-.fights p{color:var(--dim)}
-.fights strong{text-align:right;font-weight:700}
+/* things to do */
+#fights h3{font-size:23px;font-stretch:112%;font-weight:800}
+#fights strong{margin-top:auto;padding-top:20px;color:#ffd54a}
+#fights .wide{background:radial-gradient(70% 120% at 100% 0,#0a3a50,var(--panel) 75%)}
 
 /* look inside */
 .look{position:relative;min-height:min(86vh,860px);display:flex;align-items:end;background:url(img/enchanter.jpg) center 60%/cover}
@@ -133,17 +144,21 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .soon{margin-top:36px;padding:clamp(28px,4vw,48px);border-radius:12px;background:radial-gradient(70% 140% at 85% 50%,#06293a,#0b0d10);font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.35;text-wrap:balance}
 
 /* news + faq */
-.news{margin-top:44px;border-top:1px solid var(--line)}
-.news li{display:grid;grid-template-columns:150px minmax(0,4fr) minmax(0,7fr);gap:10px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.news{margin-top:44px;}
+.news li:first-child{padding-top:0}
+.news li{display:grid;gap:6px;padding:24px 0;border-bottom:1px solid var(--line)}
 .news time{color:var(--cyan);font-weight:700}
 .news p{color:#b6c0c8;max-width:64ch}
-.faq{margin-top:40px;border-top:1px solid #12303d;max-width:900px}
-.faq details{border-bottom:1px solid #12303d}
-.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;padding:14px 0;font-size:clamp(18px,1.8vw,22px);font-weight:700;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:28px;font-weight:500;color:var(--cyan);line-height:1}
-.faq details[open] summary::after{content:"−"}
-.faq p{padding:0 40px 24px 0;color:#b3c7d2;max-width:66ch}
+.feed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,5vw,64px);align-items:start;margin-top:44px}
+.feed .news{margin-top:0}
+.disc{position:sticky;top:88px;padding:28px;border-radius:12px;background:#5865f2;color:#fff}
+.disc h3{font-size:26px;font-stretch:115%;font-weight:800}
+.disc p{margin:10px 0 22px;color:#eef0ff}
+.disc .btn span{margin-left:12px;font-weight:600}
+.disc .btn{width:100%;background:#fff;color:#1c2270}.disc .btn:hover{background:#e4e7ff}
+.faq{grid-template-columns:repeat(2,minmax(0,1fr))}
+.faq>li{background:#04161f}.faq p{color:#b3c7d2}
+
 
 /* advent */
 .doors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:48px}
@@ -153,16 +168,18 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .doors li:last-child span{background:linear-gradient(90deg,#c32135,#7c0d1c);box-shadow:none}
 
 /* ranks */
-.ranks{margin-top:48px;display:grid;gap:6px}
-.ranks li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.15fr) 130px;gap:10px 28px;align-items:center;padding:16px 22px;background:var(--panel);border-radius:8px}
-.ranks h3{color:var(--c);font-stretch:118%;font-weight:850}
-.bar{display:flex;align-items:center;gap:12px;font-weight:750;font-variant-numeric:tabular-nums}
-.bar i{height:14px;border-radius:2px;background:var(--c);width:calc(var(--n)*1.5%)}
-.ranks p{color:#b6c0c8;font-size:16px}
-.ranks strong{text-align:right;font-variant-numeric:tabular-nums}
-.ranks .head{background:none;padding-block:0;color:var(--dim);font-size:15px}
-.ranks .head :last-child{text-align:right}
-.cmp{font-size:clamp(22px,2.4vw,30px);font-stretch:115%;font-weight:800;margin:56px 0 18px}
+.ranks>li{border-top:4px solid var(--c)}
+.ranks h3{color:var(--c);font-size:28px;font-stretch:118%;font-weight:850}
+.ranks h3+span{margin-top:4px;color:var(--dim)}
+.ranks .n{display:block;margin:20px 0 4px;font-size:46px;font-weight:850;font-stretch:125%;line-height:1}
+.ranks .n small{font-size:15px;font-weight:600;font-stretch:100%;color:var(--dim);margin-left:8px;letter-spacing:0}
+.ranks ul{display:grid;gap:9px;margin-top:16px}
+.ranks ul li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.4;color:#d3dce3}
+.ranks ul li::before{content:"✔";position:absolute;left:0;color:var(--c);font-size:13px;top:1px}
+.ranks .wide{background:radial-gradient(80% 110% at 100% 0,#4d1141,var(--panel) 75%)}
+.cmp{margin-top:28px}
+.cmp summary{width:fit-content;list-style:none}.cmp summary::-webkit-details-marker{display:none}
+.cmp .scroll{margin-top:20px}
 .scroll{overflow-x:auto;scrollbar-color:#333b42 #000;scrollbar-width:thin}
 table{width:100%;min-width:980px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{padding:13px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -185,13 +202,20 @@ td.up{font-weight:700}
 .cta .btn span{margin-left:12px;color:var(--dim);font-weight:600}
 
 /* rules */
-#faq,#rules{background:#010e15;padding-top:0}
-#faq .in,#rules .in{border-top:1px solid #12303d;padding-top:clamp(56px,7vw,96px)}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:44px}
-.rules h3{padding-bottom:14px;border-bottom:2px solid var(--c);color:var(--c)}
-.rules li{padding:13px 0;border-bottom:1px solid #10252f}
-.rules b{display:block}
-.rules span{color:#9db8c5;font-size:16px}
+#faq{background:#010e15;padding-top:0}
+#faq .in{border-top:1px solid #12303d;padding-top:clamp(56px,7vw,96px)}
+.rules{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.rules small{display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--c)}
+.rules strong{margin-top:auto;padding-top:18px;font-size:15px}
+.rules strong::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--c)}
+
+/* staff */
+#staff{padding-top:0}
+.staff{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.staff li{display:flex;align-items:center;gap:18px;min-width:280px;padding:20px 26px 20px 20px;border-radius:12px;background:var(--panel)}
+.staff img{width:64px;height:64px;border-radius:6px;background:#191d22}
+.staff span{color:var(--c);font-weight:700}
+
 footer{background:#010e15;padding:20px max(5vw,20px) 48px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer a{padding:11px 0;text-decoration:none;font-weight:650}footer a:hover{color:var(--cyan)}
@@ -200,7 +224,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 @media(max-width:1120px){nav{display:none}}
 @media(max-width:960px){
   .beat{grid-template-columns:minmax(0,1fr)}#heart{height:380px}
-  .news li{grid-template-columns:minmax(0,1fr)}
+  .feed{grid-template-columns:minmax(0,1fr)}.disc{position:static}
   .hero{height:auto;min-height:calc(100svh - 64px);max-height:none;background:radial-gradient(90% 42% at 50% 26%,#06293a 0,#020a0f 60%,#000 100%)}
   #scene{height:400px}#still{left:20%;width:60%;top:20px}
   .hero .in{justify-content:start;padding:372px 0 48px}
@@ -208,31 +232,26 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   .hero::before{display:none}
   .hero h1{max-width:none}
   .hero .ip{width:100%}.ip span{flex:1;padding:0 14px;font-size:15px}.ip .btn{min-width:86px;padding:0 14px}
-  .split,.rules{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fights li{grid-template-columns:minmax(0,1fr) auto}
-  .fights p{grid-column:1/-1;grid-row:2}
-  .ranks li{grid-template-columns:minmax(0,1fr) auto;padding:18px}
-  .ranks .bar,.ranks p{grid-column:1/-1}.ranks strong{grid-row:1;grid-column:2}
-  .ranks strong::after{content:" credits";color:var(--dim);font-weight:500}
-  .ranks .head{display:none}.bar::after{content:"per /dupe";color:var(--dim);font-weight:500;white-space:nowrap}
-  .bar i{width:calc(var(--n)*1%)}
 }
 @media(max-width:700px){
   .board{columns:1}
+  .cards{grid-template-columns:minmax(0,1fr)}.cards .wide{grid-column:auto}.cards>li{padding:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
   table{min-width:720px;font-size:14px}th,td{padding:12px 8px}thead th{font-size:14px}
   tbody th{white-space:normal;width:124px;min-width:124px;line-height:1.3;overflow-wrap:normal}
   .row{grid-template-columns:repeat(20,minmax(0,1fr))}.row div{font-size:13px;line-height:1.3}
   .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:480px){.steps,.fights li{grid-template-columns:minmax(0,1fr)}.fights p{grid-row:auto}.fights strong{text-align:left}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="#top"><img id="mark" alt="" width="28" height="28">DEDUPES</a>
-  <nav aria-label="Sections"><a href="#dupe">Duping</a><a href="#hearts">Hearts</a><a href="#fights">Fights</a><a href="#leaderboards">Leaderboards</a><a href="#ranks">Ranks</a><a href="#news">News</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#ranks">Ranks</a><a href="#fights">Things to do</a><a href="#leaderboards">Leaderboards</a><a href="#rules">Rules</a><a href="#staff">Staff</a><a href="#faq">FAQ</a><a href="https://shop.tebex.io">Store</a></nav>
   <a class="btn" href="#join">Join</a>
 </header>
 
@@ -250,15 +269,28 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   </div>
 </section>
 
-<section class="band" id="dupe"><div class="in split">
-  <div>
-    <h2>Hold it, type it, have ten.</h2>
-    <p class="lead">Hold almost any item and run <code>/dupe 10</code>. Every player gets up to 10 copies per command, and ranks raise that to 50. Full shulkers and bundles work too.</p>
-  </div>
-  <div>
-    <ul class="no" aria-label="Items that cannot be duped"><li>Hearts</li><li>Crate keys</li><li>Elytra</li><li>Spawners</li><li>Spawn eggs</li><li>Nether stars</li><li>Dragon eggs</li><li>Player heads</li><li>Enchanted golden apples</li></ul>
-    <p>These are the things you have to earn, so they can't be copied. If one is hiding in a shulker, the copy comes out without it.</p>
-  </div>
+<section class="band" id="features"><div class="in">
+  <ul class="cards three">
+    <li><div id="icoDupe"></div><h3>Dupe almost anything</h3><p>Hold an item and run <code>/dupe 10</code>. Everyone gets up to 10 copies at a time, and full shulkers and bundles work too.</p></li>
+    <li><div id="icoHeart"></div><h3>Lifesteal PvP</h3><p>Every player kill takes one of their hearts and gives it to you. You start with 10 and can hold 20.</p></li>
+    <li><div id="icoBow"></div><h3>Always a fight on</h3><p>Ranked duels, King of the Hill every 2 hours, PvP events, team wars and a mosh pit that never closes.</p></li>
+  </ul>
+  <ul class="stats">
+    <li><b id="statDisc">300+</b>people in the Discord</li>
+    <li><b>10</b>free copies per <code>/dupe</code></li>
+    <li><b>30 min</b>of protection for new players</li>
+    <li><b>7</b>ranks, all earnable by playing</li>
+  </ul>
+</div></section>
+
+<section class="band" id="ranks"><div class="in">
+  <h2>Ranks</h2>
+  <p class="lead">Each rank includes everything in the ones before it. Buy them in game with credits through <code>/store</code>. Keys and shards are a one-time bonus when you buy.</p>
+  <ul class="cards ranks" id="rankList"></ul>
+  <div class="after"><p>You can earn credits by playing too. PvP event wins and the top 3 weekly spots for kills and playtime pay them out.</p><a class="btn" href="https://shop.tebex.io">Get credits</a></div>
+  <details class="cmp"><summary class="btn alt">Compare every perk</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Rank comparison"><table id="perks"></table></div>
+  </details>
 </div></section>
 
 <section class="band" id="hearts"><div class="in">
@@ -278,9 +310,9 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 </div></section>
 
 <section class="band" id="fights"><div class="in">
-  <h2>Pick your fight.</h2>
-  <ul class="fights">
-    <li><h3>Ranked duels</h3><p>Queue with <code>/ranked</code> and get matched by Elo. You bring your own gear and lose nothing but rating.</p><strong>Start at 800 Elo</strong></li>
+  <h2>Things to do</h2>
+  <ul class="cards">
+    <li class="wide"><h3>Ranked duels</h3><p>Queue with <code>/ranked</code> and get matched by Elo. You bring your own gear and lose nothing but rating.</p><strong>Start at 800 Elo</strong></li>
     <li><h3>King of the Hill</h3><p>Runs every 2 hours. Hold the zone for 3 minutes, alone or with your team. <b id="koth"></b></p><strong>250 shards + a heart</strong></li>
     <li><h3>Sumo, spleef, last man standing</h3><p>Part of the event rotation. Join with <code>/events join</code>. Nobody really dies.</p><strong>300 shards + 1 credit</strong></li>
     <li><h3>The Hollow King</h3><p>A world boss whose health grows with the number of players online.</p><strong>2,000 shards, split by damage</strong></li>
@@ -296,7 +328,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 </div></section>
 
 <section class="band" id="leaderboards"><div class="in">
-  <h2>Who runs the server.</h2>
+  <h2>Leaderboards</h2>
   <p class="soon" id="soon">Leaderboards and player lookup go live when the server opens. Everyone starts from zero.</p>
   <div id="live" hidden>
     <form class="find" id="find"><input id="who" list="names" placeholder="Player name" aria-label="Player name" autocomplete="off" maxlength="20"><datalist id="names"></datalist><button class="btn">Look up</button></form>
@@ -307,27 +339,34 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 </div></section>
 
 <section class="band" id="advent"><div class="in">
-  <h2>Eight doors until Christmas.</h2>
+  <h2>Christmas advent</h2>
   <p class="lead">A new door opens every day from December 18 to 25, with crate keys and shards inside. Missed one? They all stay open until the end of the 25th. Use <code>/advent</code>.</p>
   <ol class="doors" id="doors"></ol>
 </div></section>
 
-<section class="band" id="ranks"><div class="in">
-  <h2>Ranks dupe more at once.</h2>
-  <p class="lead">Each rank includes everything in the ones before it. Buy them in game with credits through <code>/store</code>.</p>
-  <ul class="ranks" id="rankList"><li class="head"><span>Rank</span><span>Copies per /dupe</span><span>Also adds</span><span>Credits</span></li></ul>
-  <h3 class="cmp">Every perk side by side</h3>
-  <div class="scroll" tabindex="0" role="region" aria-label="Rank comparison"><table id="perks"></table></div>
-  <div class="after"><p>You can earn credits by playing too. PvP event wins and the top 3 weekly spots for kills and playtime pay them out.</p><a class="btn alt" href="https://shop.tebex.io">Get credits</a></div>
+<section class="band" id="news"><div class="in">
+  <h2>News</h2>
+  <div class="feed">
+    <ol class="news" id="newsList"></ol>
+    <div class="disc"><h3>Dedupes Discord</h3><p>Get updates, find a team and talk to staff.</p><a class="btn" href="https://discord.gg/eqDdFwuCNQ">Join<span data-members hidden></span></a></div>
+  </div>
 </div></section>
 
-<section class="band" id="news"><div class="in">
-  <h2>What's new.</h2>
-  <ol class="news" id="newsList"></ol>
+<section class="band" id="rules"><div class="in">
+  <h2>Rules</h2>
+  <p class="lead">Staff can act on anything that harms the server, even if it isn't listed here. See someone breaking a rule? Use <code>/report</code>.</p>
+  <div class="tabs" id="ruleTabs" aria-label="Filter rules"></div>
+  <ol class="cards rules" id="ruleList"></ol>
+</div></section>
+
+<section class="band" id="staff"><div class="in">
+  <h2>Staff</h2>
+  <ul class="staff" id="staffList"></ul>
+  <div class="after"><p>Want to help run the server? Send in an application.</p><a class="btn alt" href="https://bit.ly/dupestaffapp">Apply for staff</a></div>
 </div></section>
 
 <section class="band" id="join"><div class="in">
-  <h2>Your first ten minutes.</h2>
+  <h2>How to join</h2>
   <ol class="steps">
     <li><h3>Connect</h3><p>Open Minecraft Java, choose Multiplayer, then Add Server, and paste the address below.</p></li>
     <li><h3>Use your protection</h3><p>Other players can't hurt you for your first 30 minutes. Hitting someone ends it early.</p></li>
@@ -339,22 +378,22 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 
 <section class="band" id="faq"><div class="in">
   <h2>FAQ</h2>
-  <div class="faq">
-    <details open><summary>When does it open?</summary><p>Friday, December 18 at 5 PM PST. The countdown at the top of this page runs to that moment wherever you are.</p></details>
-    <details><summary>Can I join on Bedrock?</summary><p>No, Dedupes is for Minecraft Java.</p></details>
-    <details><summary>Which version do I need?</summary><p>The server runs 26.3, and that plays best. Most other Java versions can join as well.</p></details>
-    <details><summary>Won't I get banned for duping?</summary><p>Not for using <code>/dupe</code>, that's the whole point. Finding a way around the list of items that can't be duped is a 14 day ban.</p></details>
-    <details><summary>What do I lose when I die?</summary><p>Your items, plus one heart if a player killed you. Only your killer and their team can pick up the drops for the first 15 seconds. MVP+ and above keep their inventory, unless they log out mid-fight.</p></details>
-    <details><summary>Is crystal PvP allowed?</summary><p>Yes. Crystals and respawn anchors are both fine, and the kill counts for whoever placed them.</p></details>
-    <details><summary>Can I get a rank without paying?</summary><p>Yes. Ranks cost credits, and you can earn those from PvP events, weekly leaderboards, some achievements and the advent doors.</p></details>
-    <details><summary>Someone is cheating. What do I do?</summary><p>Use <code>/report</code> in game. If you think you were banned by mistake, message the staff on <a href="https://discord.gg/eqDdFwuCNQ">Discord</a>.</p></details>
-  </div>
+  <ul class="cards faq">
+    <li><h3>When does it open?</h3><p>Friday, December 18 at 5 PM PST. The countdown at the top of this page runs to that moment wherever you are.</p></li>
+    <li><h3>How do I join?</h3><p>Add <code>dedupes.minehut.gg</code> as a server in Minecraft Java. Already on Minehut? Type <code>/join dedupes</code> in chat.</p></li>
+    <li><h3>How do I dupe items?</h3><p>Hold the item and run <code>/dupe</code>. Add a number for more copies, like <code>/dupe 10</code>.</p></li>
+    <li><h3>What can't be duped?</h3><p>Hearts, crate keys, elytra, spawners, spawn eggs, nether stars, dragon eggs, player heads and enchanted golden apples. If one is inside a shulker, the copy comes out without it.</p></li>
+    <li><h3>What is lifesteal?</h3><p>Killing a player takes one of their hearts. Hearts are items too, so you can take yours out with <code>/withdrawheart</code> to trade or stash.</p></li>
+    <li><h3>Can I join on Bedrock?</h3><p>No, Dedupes is for Minecraft Java.</p></li>
+    <li><h3>Which version do I need?</h3><p>The server runs 26.3, and that plays best. Most other Java versions can join as well.</p></li>
+    <li><h3>Won't I get banned for duping?</h3><p>Not for using <code>/dupe</code>, that's the whole point. Finding a way around the list of items that can't be duped is a 14 day ban.</p></li>
+    <li><h3>What do I lose when I die?</h3><p>Your items, plus one heart if a player killed you. Only your killer and their team can pick up the drops for the first 15 seconds. MVP+ and above keep their inventory, unless they log out mid-fight.</p></li>
+    <li><h3>Is crystal PvP allowed?</h3><p>Yes. Crystals and respawn anchors are both fine, and the kill counts for whoever placed them.</p></li>
+    <li><h3>Can I get a rank without paying?</h3><p>Yes. Ranks cost credits, and you can earn those from PvP events, weekly leaderboards, some achievements and the advent doors.</p></li>
+    <li><h3>Someone is cheating. What do I do?</h3><p>Use <code>/report</code> in game. If you think you were banned by mistake, message the staff on <a href="https://discord.gg/eqDdFwuCNQ">Discord</a>.</p></li>
+  </ul>
 </div></section>
 
-<section class="band" id="rules"><div class="in">
-  <h2>Rules</h2>
-  <div class="rules" id="ruleList"></div>
-</div></section>
 </main>
 
 <footer><div class="in">
@@ -393,7 +432,17 @@ ommmmmmdo
 .ommmmdo.
 ..ommdo..
 ...odo...
-....o....`,};
+....o....`,
+bow:`.....ooooo..
+...oollmo.s.
+..olmoo..s..
+.olmo...s...
+.omo...s....
+olmo..s.....
+omo..s......
+olo.s.......
+omos........
+olo.........`};
 const IRON={o:'#34383d',w:'#f4f6f8',l:'#b9bec3',m:'#878d93',d:'#62686e',h:'#80552f',b:'#5d3a1e'};
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 const ramp=c=>({o:mix(c,'#000000',.72),w:mix(c,'#ffffff',.82),l:mix(c,'#ffffff',.38),m:c,d:mix(c,'#000000',.35),h:'#5a4a52',b:'#352a31',s:'#dfe6ea'});
@@ -427,7 +476,7 @@ players();setInterval(players,60000);
 
 /* ---------- Discord members ---------- */
 fetch('https://discord.com/api/v10/invites/eqDdFwuCNQ?with_counts=true').then(r=>r.json()).then(d=>{
-  if(d.approximate_member_count)document.querySelectorAll('[data-members]').forEach(e=>{e.textContent=d.approximate_member_count.toLocaleString('en-US')+(e.tagName==='A'?' people in the Discord':' members');e.hidden=false});
+  if(d.approximate_member_count){$('#statDisc').textContent=d.approximate_member_count.toLocaleString('en-US');document.querySelectorAll('[data-members]').forEach(e=>{e.textContent=d.approximate_member_count.toLocaleString('en-US')+(e.tagName==='A'?' people in the Discord':' members');e.hidden=false})}
 }).catch(()=>{});
 
 /* ---------- copy ---------- */
@@ -436,6 +485,12 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Selected'}
   setTimeout(()=>b.textContent='Copy IP',1800);
 });
+
+/* ---------- feature icons ---------- */
+const pic=(a,p)=>`<img alt="" src="${px(a,p)}">`;
+$('#icoDupe').innerHTML=pic('sword',IRON).repeat(3);
+$('#icoHeart').innerHTML=pic('heart',ramp('#ff3348'));
+$('#icoBow').innerHTML=pic('bow',{...ramp('#b9823f'),s:'#e8edf0'});
 
 /* ---------- heart scale ---------- */
 const FULL=px('heart',ramp('#ff3348')), EMPTY=px('heart',{o:'#5a1d27',w:'#1d080c',l:'#1d080c',m:'#1d080c',d:'#1d080c'});
@@ -491,15 +546,16 @@ $('#newsList').innerHTML=[
 $('#doors').innerHTML=Array.from({length:8},(_,i)=>`<li class="${today>=new Date(2026,11,18+i)?'open':''}"><span>${18+i}</span></li>`).join('');
 
 /* ---------- ranks ---------- */
-$('#rankList').innerHTML+=[
- ['VIP','#55ff55',12,500,'/craft, /anvil and /furnace anywhere, hub flight'],
- ['VIP+','#d9ff4a',15,1000,'Keep your XP on death, 2 more team slots'],
- ['MVP','#55ffff',20,2000,'Nicknames, 3 ender chest pages'],
- ['MVP+','#ffe135',25,3500,'Keep your inventory on death'],
- ['Legend','#ffb800',30,6000,'5 ender chest pages, 20 auction listings'],
- ['Legend+','#ff9f1c',40,9000,'No /tpa cooldown, instant warps'],
- ['Immortal','#ff4fd8',50,15000,'10 bonus shards per kill, 30 auction listings']
-].map(([n,c,d,p,t])=>`<li style="--c:${c};--n:${d}"><h3>${n}</h3><div class="bar"><i></i>${d}</div><p>${t}</p><strong>${p.toLocaleString('en-US')}</strong></li>`).join('');
+// name, colour, copies per /dupe, credits, what it adds on top of the rank before
+$('#rankList').innerHTML=[
+ ['VIP','#55ff55',12,500,['VIP kit and chat prefix','/craft, /anvil and /furnace anywhere','/fly in the hub','2 ender chest pages','3 common and 2 uncommon keys, 250 shards']],
+ ['VIP+','#d9ff4a',15,1000,['VIP+ kit','Keep your XP on death','2 extra team slots','3 uncommon and 2 rare keys, 500 shards']],
+ ['MVP','#55ffff',20,2000,['MVP kit','Pick a nickname with /nick','3 ender chest pages','3 rare and 2 epic keys, 1,000 shards']],
+ ['MVP+','#ffe135',25,3500,['MVP+ kit','Keep your inventory on death','4 ender chest pages','3 epic and 2 legendary keys, 2,000 shards']],
+ ['Legend','#ffb800',30,6000,['Legend kit','5 ender chest pages','20 auction listings','3 legendary and 2 mythic keys, 3,500 shards']],
+ ['Legend+','#ff9f1c',40,9000,['Legend+ kit','No /tpa cooldown','Instant warps','3 mythic and 1 exotic key, 5,000 shards']],
+ ['Immortal','#ff4fd8',50,15000,['Immortal kit','10 bonus shards per kill','30 auction listings','3 exotic and 3 mythic keys, 10,000 shards']]
+].map(([n,c,d,p,t],i,all)=>`<li style="--c:${c}"${i===6?' class="wide"':''}><h3>${n}</h3><span>${p.toLocaleString('en-US')} credits</span><b class="n">${d}<small>copies per /dupe</small></b><ul>${i?`<li>Everything in ${all[i-1][0]}</li>`:''}${t.map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
 
 /* ---------- rank comparison: [perk, no rank, VIP ... Immortal], or [perk, first rank that has it] ---------- */
 $('#perks').innerHTML='<thead><tr><th scope="col"><span hidden>Perk</span></th>'+[['No rank',''],['VIP','#55ff55'],['VIP+','#d9ff4a'],['MVP','#55ffff'],['MVP+','#ffe135'],['Legend','#ffb800'],['Legend+','#ff9f1c'],['Immortal','#ff4fd8']].map(([n,c])=>`<th scope="col"${c?` style="--c:${c}"`:''}>${n}</th>`).join('')+'</tr></thead><tbody>'+[
@@ -527,11 +583,34 @@ $('#perks').innerHTML='<thead><tr><th scope="col"><span hidden>Perk</span></th>'
 }).join('')+'</tbody>';
 
 /* ---------- rules ---------- */
-$('#ruleList').innerHTML=[
- ['Serious','#ff6b79',[['No hacked clients','Permanent IP ban'],['No ban bypassing on alts','30 day ban'],['No duping blacklisted items','14 day ban']]],
- ['Gameplay','#ffd54a',[['No spawn killing','1 day ban'],['No TPA trapping','1 day ban'],['No farming hearts with alts','14 day ban'],['No exploiting bugs','7 day ban'],['Listen to staff','2 day ban']]],
- ['Chat and conduct','#7ad9ff',[['Be respectful','Warning to 3 day mute'],['Be kind','1 hour mute'],['No spamming','Warning to 3 day mute'],['No begging','1 day mute'],['Use common sense','Warning to 1 day ban']]]
-].map(([h,c,r])=>`<div style="--c:${c}"><h3>${h}</h3><ul>${r.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
+// severity, rule, what it means, punishment (same list as /rules in game)
+const SEV={Severe:'#ff6b79',Moderate:'#ffd54a',Minor:'#7ad9ff'};
+const RULES=[
+ ['Severe','No hacking','Hacked clients such as Wurst or Meteor give an unfair advantage and ruin the game for everyone.','Permanent IP ban'],
+ ['Severe','No ban bypassing','Don\'t rejoin on an alt account while you are banned.','30 day ban'],
+ ['Severe','No dupe blacklist bypass','Don\'t find ways to copy items that can\'t be duped.','14 day ban'],
+ ['Moderate','No spawn killing','Don\'t repeatedly kill players at or near their spawn.','1 day ban'],
+ ['Moderate','No TPA trapping','Don\'t lure players with teleport requests to trap or kill them.','1 day ban'],
+ ['Moderate','No alt farming','Don\'t use alt accounts to farm extra hearts.','14 day ban'],
+ ['Moderate','No exploiting','Don\'t use glitches or bugs for an unfair advantage.','7 day ban'],
+ ['Moderate','Listen to staff','Follow staff instructions at all times.','2 day ban'],
+ ['Minor','Be respectful','Toxic or hateful behavior toward players or staff isn\'t tolerated.','Warning, up to a 3 day mute'],
+ ['Minor','Be kind','Kindness and patience go a long way.','1 hour mute'],
+ ['Minor','No spamming','Don\'t fill the chat with repeated messages or symbols.','Warning, up to a 3 day mute'],
+ ['Minor','No begging','Don\'t beg for kits, loot, items or ranks in chat.','1 day mute'],
+ ['Minor','Use common sense','If something feels wrong, it probably is. When in doubt, ask staff.','Warning, up to a 1 day ban']
+];
+function rules(f){
+  $('#ruleTabs').innerHTML=['All',...Object.keys(SEV)].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===f}">${k} (${RULES.filter(r=>k==='All'||r[0]===k).length})</button>`).join('');
+  $('#ruleList').innerHTML=RULES.map(([v,t,d,x],i)=>f==='All'||f===v?`<li style="--c:${SEV[v]}"><small><span>Rule ${i+1}</span><span>${v}</span></small><h3>${t}</h3><p>${d}</p><strong>${x}</strong></li>`:'').join('');
+}
+rules('All');
+$('#ruleTabs').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;rules(k);$(`#ruleTabs [data-k=${k}]`).focus({preventScroll:true})}};
+
+/* ---------- staff: name, role, colour ---------- */
+$('#staffList').innerHTML=[
+ ['Dinnerbone9834','Owner','#ff6b79']
+].map(([n,o,c])=>`<li style="--c:${c}"><img alt="" loading="lazy" width="64" height="64" src="https://mc-heads.net/avatar/${n}/64"><div><h3>${n}</h3><span>${o}</span></div></li>`).join('');
 
 /* ---------- 3D ---------- */
 const lerp=(a,b,t)=>a+(b-a)*t;
