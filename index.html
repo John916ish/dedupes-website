@@ -82,6 +82,11 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cards>li{display:flex;flex-direction:column;padding:26px;border-radius:12px;background:var(--panel)}
 .cards p{margin-top:10px;color:#b6c0c8;font-size:16px}
 .cards .wide{grid-column:span 2}
+/* hovered card: glows, leans toward the pointer and grows while its row shrinks. The classes are set in the script */
+.cards>li,.staff li{--glow:var(--c,var(--cyan));transition:transform .22s ease-out,box-shadow .22s}
+.cards>li.up,.staff li.up{position:relative;z-index:2;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--glow) 85%,#0000),0 0 22px color-mix(in srgb,var(--glow) 45%,#0000),0 0 70px color-mix(in srgb,var(--glow) 40%,#0000)}
+.cards>li.by,.staff li.by{transform:scale(.97)}
+.three li:nth-child(2){--glow:var(--red)}.three li:nth-child(3),#fights li{--glow:#ffd54a}
 #features{padding-top:24px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
 .three h3{font-size:26px;font-stretch:115%;font-weight:800}
@@ -362,7 +367,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 <section class="band" id="staff"><div class="in">
   <h2>Staff</h2>
   <ul class="staff" id="staffList"></ul>
-  <div class="after"><p>Want to help run the server? Send in an application.</p><a class="btn alt" href="https://bit.ly/dupestaffapp">Apply for staff</a></div>
+  <div class="after"><p>Want to help run the server? Send in an application.</p><a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeojZ1Gi-XAKIXUF1LihfnLa0i7tH39u_Wc9-ihi6HY4JDbfg/viewform">Apply for staff</a></div>
 </div></section>
 
 <section class="band" id="join"><div class="in">
@@ -397,7 +402,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 </main>
 
 <footer><div class="in">
-  <a href="https://discord.gg/eqDdFwuCNQ">Discord</a><a href="https://shop.tebex.io">Store</a><a href="https://bit.ly/dupestaffapp">Apply for staff</a><a href="#rules">Rules</a><a href="#top">Back to top</a>
+  <a href="https://discord.gg/eqDdFwuCNQ">Discord</a><a href="https://shop.tebex.io">Store</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeojZ1Gi-XAKIXUF1LihfnLa0i7tH39u_Wc9-ihi6HY4JDbfg/viewform">Apply for staff</a><a href="#rules">Rules</a><a href="#top">Back to top</a>
   <p>Dedupes is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
 </div></footer>
 
@@ -612,6 +617,25 @@ $('#staffList').innerHTML=[
  ['Dinnerbone9834','Owner','#ff6b79']
 ].map(([n,o,c])=>`<li style="--c:${c}"><img alt="" loading="lazy" width="64" height="64" src="https://mc-heads.net/avatar/${n}/64"><div><h3>${n}</h3><span>${o}</span></div></li>`).join('');
 
+/* ---------- cards react to the mouse ---------- */
+if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cards,.staff').forEach(list=>{
+  let on=null;
+  const pick=li=>{
+    if(li===on)return;
+    on=li;
+    for(const c of list.children){c.classList.toggle('up',c===li);c.classList.toggle('by',!!li&&c!==li&&c.offsetTop===li.offsetTop)}
+  };
+  list.addEventListener('pointermove',e=>{
+    let li=e.target;
+    while(li!==list&&li.parentNode!==list)li=li.parentNode;
+    if(li===list)return pick(null);
+    const b=li.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*2-1, y=(e.clientY-b.top)/b.height*2-1, t=Math.min(8,2600/b.width);
+    li.style.setProperty('--ry',-x*t+'deg');li.style.setProperty('--rx',y*t+'deg');
+    pick(li);
+  });
+  list.addEventListener('pointerleave',()=>pick(null));
+});
+
 /* ---------- 3D ---------- */
 const lerp=(a,b,t)=>a+(b-a)*t;
 // shared setup: renderer, lights, resize, and drawing only while on screen
@@ -700,6 +724,9 @@ try{
     if(inside(x,y,z)&&!(inside(x+1,y,z)&&inside(x-1,y,z)&&inside(x,y+1,z)&&inside(x,y-1,z)&&inside(x,y,z+1)&&inside(x,y,z-1))){
       const r=Math.hypot(x,y,z)||1;vox.push({x,y,z,r,o:0,v:0,h:Math.abs(Math.sin(x*12.9+y*78.2+z*37.7)*43758.5)%1});
     }
+  // b = distance from the bottom tip, where every beat starts
+  const tip=Math.min(...vox.map(c=>c.y));
+  vox.forEach(c=>c.b=Math.hypot(c.x,c.y-tip,c.z));
   const Q=new T.InstancedMesh(new T.BoxGeometry(.93,.93,.93),new T.MeshStandardMaterial({roughness:.3,metalness:.15}),vox.length);
   Q.frustumCulled=false;
   vox.forEach((c,i)=>{
@@ -719,8 +746,8 @@ try{
     vox.forEach((c,i)=>{
       const d=near?Math.hypot(c.x-hit.x,c.y-hit.y,(c.z-hit.z)*.7):99, goal=d<7?(7-d)*(.5+c.h):0;
       if(calm)c.o=0;else{c.v+=((goal-c.o)*60-c.v*9)*dt;c.o+=c.v*dt}
-      const g=calm?1:1+.11*thump(time-c.r*.012), k=g+c.o/c.r;
-      O.position.set(c.x*k,c.y*k,c.z*k);O.rotation.set(c.o*c.h*.5,c.o*.3,0);O.scale.setScalar(1);
+      const g=calm?1:1+.085*thump(time-c.b*.012), k=g+c.o/c.r;
+      O.position.set(c.x*k,tip+(c.y-tip)*g+c.y*c.o/c.r,c.z*k);O.rotation.set(c.o*c.h*.5,c.o*.3,0);O.scale.setScalar(1);
       O.updateMatrix();Q.setMatrixAt(i,O.matrix);
     });
     Q.instanceMatrix.needsUpdate=true;
