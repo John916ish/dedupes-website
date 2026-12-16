@@ -283,7 +283,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <ul class="stats">
     <li><b id="statDisc">300+</b>people in the Discord</li>
     <li><b>10</b>free copies per <code>/dupe</code></li>
-    <li><b>30 min</b>of protection for new players</li>
+    <li><b>30 min</b>of heart protection for new players</li>
     <li><b>7</b>ranks, all earnable by playing</li>
   </ul>
 </div></section>
@@ -374,7 +374,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <h2>How to join</h2>
   <ol class="steps">
     <li><h3>Connect</h3><p>Open Minecraft Java, choose Multiplayer, then Add Server, and paste the address below.</p></li>
-    <li><h3>Use your protection</h3><p>Other players can't hurt you for your first 30 minutes. Hitting someone ends it early.</p></li>
+    <li><h3>Use your protection</h3><p>Dying won't cost you any hearts for your first 30 minutes. Hitting a player ends it early.</p></li>
     <li><h3>Get out there</h3><p>You spawn with a starter kit. Run <code>/rtp</code> to land somewhere random in the wild.</p></li>
     <li><h3>Multiply</h3><p>Find one good item, <code>/dupe</code> it, and share copies with your <code>/team</code>.</p></li>
   </ol>
@@ -543,7 +543,7 @@ if(DATA){live();setInterval(live,3e5);setInterval(()=>D&&timers(),3e4)}
 $('#newsList').innerHTML=[
  ['December 14','Ranked duels','Queue with /ranked and fight players near your Elo. Everyone starts at 800, and your first 10 matches count for more. See where you stand in /lb.'],
  ['December 10','Advent doors and arrow trails','Eight daily doors in /advent from opening day to Christmas. Arrows, tridents and pearls can now leave one of 14 trails with /ptrails. You can also /ignore players and /reply to messages.'],
- ['December 8','Limbo and new player protection','Losing your last heart sends you to Limbo and no longer bans you. New players get 30 minutes where nobody can hurt them.'],
+ ['December 8','Limbo and new player protection','Losing your last heart sends you to Limbo and no longer bans you. New players can't lose hearts for their first 30 minutes.'],
  ['December 5','A new shop, a boss and PvP events','/shop and /sell are rebuilt from scratch. The Hollow King arrives, sumo, spleef and last man standing join the event rotation, and teams can level up and buy upgrades.']
 ].map(([d,h,t])=>`<li><time>${d}</time><h3>${h}</h3><p>${t.replace(/(^|\s)(\/[a-z]+)/g,'$1<code>$2</code>')}</p></li>`).join('');
 
