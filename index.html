@@ -70,6 +70,8 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .clock{display:flex;gap:22px;margin-bottom:26px;font-variant-numeric:tabular-nums}
 .clock div{font-size:14px;color:#c6d2da}
 .clock b{display:block;font-size:clamp(28px,3vw,40px);font-weight:850;font-stretch:118%;line-height:1.05;color:#fff}
+.under span:not(:empty){margin-right:18px}
+.under a{text-underline-offset:4px}
 .under{margin-top:14px!important;font-size:16px!important;min-height:25px}
 [hidden]{display:none!important}
 
@@ -174,6 +176,15 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ranks strong{text-align:right;font-variant-numeric:tabular-nums}
 .ranks .head{background:none;padding-block:0;color:var(--dim);font-size:15px}
 .ranks .head :last-child{text-align:right}
+.cmp{font-size:clamp(22px,2.4vw,30px);font-stretch:115%;font-weight:800;margin:56px 0 18px}
+.scroll{overflow-x:auto;scrollbar-color:#333b42 #000;scrollbar-width:thin}
+table{width:100%;min-width:980px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:13px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{color:var(--c,var(--dim));font-size:16px;font-weight:800}
+tbody th{position:sticky;left:0;background:#000;text-align:left;font-weight:600;color:#c6d2da;padding-left:0}
+thead th:first-child{position:sticky;left:0;background:#000}
+td.no-perk{color:#59636c}
+td.up{font-weight:700}
 .after{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px;color:var(--dim)}
 .after p{flex:1 1 320px;max-width:64ch}
 
@@ -185,6 +196,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cta .ip{margin:0}
 .cta>.btn{min-height:56px}
+.cta .btn span{margin-left:12px;color:var(--dim);font-weight:600}
 
 /* rules */
 #faq,#rules{background:#010e15;padding-top:0}
@@ -222,6 +234,8 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 }
 @media(max-width:700px){
   .board{columns:1}
+  table{min-width:720px;font-size:14px}th,td{padding:12px 8px}thead th{font-size:14px}
+  tbody th{white-space:normal;width:124px;min-width:124px;line-height:1.3;overflow-wrap:normal}
   .row{grid-template-columns:repeat(20,minmax(0,1fr))}.row div{font-size:13px;line-height:1.3}
   .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
   .arrows{display:none}
@@ -246,7 +260,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <h1>Dupe, gear, fight, repeat.</h1>
     <p>Dedupes is a lifesteal PvP server where you can copy your best gear, but never your hearts.</p>
     <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div>
-    <p class="under" id="online"></p>
+    <p class="under"><span id="online"></span><a href="https://discord.gg/eqDdFwuCNQ" data-members hidden></a></p>
     <div class="dupe"><output id="count" aria-live="polite">8 swords</output><button class="btn" id="dupeBtn">/dupe</button></div>
   </div>
 </section>
@@ -325,6 +339,8 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <h2>Ranks dupe more at once.</h2>
   <p class="lead">Each rank includes everything in the ones before it. Buy them in game with credits through <code>/store</code>.</p>
   <ul class="ranks" id="rankList"><li class="head"><span>Rank</span><span>Copies per /dupe</span><span>Also adds</span><span>Credits</span></li></ul>
+  <h3 class="cmp">Every perk side by side</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Rank comparison"><table id="perks"></table></div>
   <div class="after"><p>You can earn credits by playing too. PvP event wins and the top 3 weekly spots for kills and playtime pay them out.</p><a class="btn alt" href="https://shop.tebex.io">Get credits</a></div>
 </div></section>
 
@@ -341,7 +357,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <li><h3>Get out there</h3><p>You spawn with a starter kit. Run <code>/rtp</code> to land somewhere random in the wild.</p></li>
     <li><h3>Multiply</h3><p>Find one good item, <code>/dupe</code> it, and share copies with your <code>/team</code>.</p></li>
   </ol>
-  <div class="cta"><div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div><a class="btn alt" href="https://discord.gg/eqDdFwuCNQ">Join the Discord</a></div>
+  <div class="cta"><div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div><a class="btn alt" href="https://discord.gg/eqDdFwuCNQ">Join the Discord<span data-members hidden></span></a></div>
 </div></section>
 
 <section class="band" id="faq"><div class="in">
@@ -514,6 +530,11 @@ async function players(){
 }
 players();setInterval(players,60000);
 
+/* ---------- Discord members ---------- */
+fetch('https://discord.com/api/v10/invites/eqDdFwuCNQ?with_counts=true').then(r=>r.json()).then(d=>{
+  if(d.approximate_member_count)document.querySelectorAll('[data-members]').forEach(e=>{e.textContent=d.approximate_member_count.toLocaleString('en-US')+(e.tagName==='A'?' people in the Discord':' members');e.hidden=false});
+}).catch(()=>{});
+
 /* ---------- copy ---------- */
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   try{await navigator.clipboard.writeText('dedupes.minehut.gg');b.textContent='Copied'}
@@ -602,6 +623,31 @@ $('#rankList').innerHTML+=[
  ['Legend+','#ff9f1c',40,9000,'No /tpa cooldown, instant warps'],
  ['Immortal','#ff4fd8',50,15000,'10 bonus shards per kill, 30 auction listings']
 ].map(([n,c,d,p,t])=>`<li style="--c:${c};--n:${d}"><h3>${n}</h3><div class="bar"><i></i>${d}</div><p>${t}</p><strong>${p.toLocaleString('en-US')}</strong></li>`).join('');
+
+/* ---------- rank comparison: [perk, no rank, VIP ... Immortal], or [perk, first rank that has it] ---------- */
+$('#perks').innerHTML='<thead><tr><th scope="col"><span hidden>Perk</span></th>'+[['No rank',''],['VIP','#55ff55'],['VIP+','#d9ff4a'],['MVP','#55ffff'],['MVP+','#ffe135'],['Legend','#ffb800'],['Legend+','#ff9f1c'],['Immortal','#ff4fd8']].map(([n,c])=>`<th scope="col"${c?` style="--c:${c}"`:''}>${n}</th>`).join('')+'</tr></thead><tbody>'+[
+ ['Copies per /dupe',10,12,15,20,25,30,40,50],
+ ['Bonus shards per kill','–','+1','+2','+3','+4','+5','+7','+10'],
+ ['Ender chest pages',1,2,2,3,4,5,5,5],
+ ['Auction listings',10,12,14,16,18,20,25,30],
+ ['/tpa cooldown','30s','25s','20s','15s','10s','5s','None','None'],
+ ['Warp countdown','5s','4s','3s','3s','2s','1s','Instant','Instant'],
+ ['Delay between messages','2.5s','2.2s','1.9s','1.6s','1.3s','1s','0.7s','0.5s'],
+ ['Free /eglow colours','–',1,2,3,4,5,6,7],
+ ['Lottery ticket tax','10%','9%','8%','7%','6%','5%','4%','3%'],
+ ['Lottery win tax','20%','18%','16%','14%','12%','10%','7%','5%'],
+ ['Rank kit and chat prefix',1],
+ ['/fly in the hub',1],
+ ['/craft, /anvil, /furnace anywhere',1],
+ ['Keep XP on death',2],
+ ['2 extra team slots',2],
+ ['/nick',3],
+ ['Keep inventory on death',4],
+ ['Price in credits','–','500','1,000','2,000','3,500','6,000','9,000','15,000']
+].map(([k,...v])=>{
+  if(v.length===1)v=Array.from({length:8},(_,i)=>i>=v[0]?'✔':'–');
+  return`<tr><th scope="row">${k}</th>${v.map((x,i)=>`<td class="${x==='–'?'no-perk':i&&x!==v[i-1]?'up':''}">${x==='–'?'<span aria-label="No">–</span>':x==='✔'?'<span aria-label="Yes">✔</span>':x}</td>`).join('')}</tr>`;
+}).join('')+'</tbody>';
 
 /* ---------- rules ---------- */
 $('#ruleList').innerHTML=[
