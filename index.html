@@ -161,9 +161,15 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .news p{color:#b6c0c8;max-width:64ch}
 .feed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,5vw,64px);align-items:start;margin-top:44px}
 .feed .news{margin-top:0}
-.disc{position:sticky;top:88px;padding:28px;border-radius:12px;background:#5865f2;color:#fff}
+.disc{position:sticky;top:88px;overflow:hidden;padding:28px;border-radius:14px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#8a93ff 0,#0000 55%),linear-gradient(160deg,#5865f2,#3b43c8);box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #8a93ff99,0 0 26px #5865f280,0 0 80px #5865f259}
+.disc>svg{position:absolute;right:-26px;bottom:-30px;width:170px;fill:#ffffff14;pointer-events:none}
+.disc .top{display:flex;align-items:center;gap:14px}
+.disc .top svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:#ffffff26;fill:#fff}
 .disc h3{font-size:26px;font-stretch:115%;font-weight:800}
-.disc p{margin:10px 0 22px;color:#eef0ff}
+.disc p{position:relative;margin:14px 0 18px;color:#eef0ff}
+.disc .live{display:flex;align-items:center;gap:8px;margin:0 0 20px;font-size:15px;font-weight:600;color:#fff}
+.disc .live[hidden]{display:none}
+.disc .live i{width:9px;height:9px;border-radius:50%;background:#3ba55d;box-shadow:0 0 8px #3ba55d}
 .disc .btn span{margin-left:12px;font-weight:600}
 .disc .btn{width:100%;background:#fff;color:#1c2270}.disc .btn:hover{background:#e4e7ff}
 .faq{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -358,7 +364,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <h2>News</h2>
   <div class="feed">
     <ol class="news" id="newsList"></ol>
-    <div class="disc"><h3>Dedupes Discord</h3><p>Get updates, find a team and talk to staff.</p><a class="btn" href="https://discord.gg/eqDdFwuCNQ">Join<span data-members hidden></span></a></div>
+    <div class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="dclogo" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dclogo"/></svg><h3>Dedupes Discord</h3></div><p>Get updates, find a team and talk to staff.</p><p class="live" data-online hidden><i></i><span></span></p><a class="btn" href="https://discord.gg/eqDdFwuCNQ">Join<span data-members hidden></span></a></div>
   </div>
 </div></section>
 
@@ -487,6 +493,7 @@ players();setInterval(players,60000);
 /* ---------- Discord members ---------- */
 fetch('https://discord.com/api/v10/invites/eqDdFwuCNQ?with_counts=true').then(r=>r.json()).then(d=>{
   if(d.approximate_member_count){$('#statDisc').textContent=d.approximate_member_count.toLocaleString('en-US');document.querySelectorAll('[data-members]').forEach(e=>{e.textContent=d.approximate_member_count.toLocaleString('en-US')+(e.tagName==='A'?' people in the Discord':' members');e.hidden=false})}
+  if(d.approximate_presence_count){const o=$('[data-online]');o.lastChild.textContent=d.approximate_presence_count.toLocaleString('en-US')+' online now';o.hidden=false}
 }).catch(()=>{});
 
 /* ---------- copy ---------- */
@@ -622,7 +629,8 @@ $('#staffList').innerHTML=[
  ['Dinnerbone9834','Owner','#ff6b79'],
  ['Polar_VR','Mod','#37bff8'],
  ['m4duck','Jr Mod','#5fe0a0'],
- ['_SkyRift','Jr Mod','#5fe0a0']
+ ['_SkyRift','Jr Mod','#5fe0a0'],
+ ['Evourai_','Jr Helper','#ffd54a']
 ].map(([n,o,c])=>`<li style="--c:${c}"><img alt="" loading="lazy" width="64" height="64" src="https://mc-heads.net/avatar/${n}/64"><div><h3>${n}</h3><span>${o}</span></div></li>`).join('');
 
 /* ---------- cards react to the mouse ---------- */
