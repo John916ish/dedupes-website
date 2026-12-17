@@ -83,14 +83,14 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cards p{margin-top:10px;color:#b6c0c8;font-size:16px}
 .cards .wide{grid-column:span 2}
 /* hovered card: glows (brightest at the pointer, --gx/--gy), leans toward the pointer and grows. The classes are set in the script */
-.cards>li,.staff li{--glow:var(--c,var(--cyan));position:relative;transition:transform .22s ease-out,box-shadow .22s}
-.cards>li.up,.staff li.up{z-index:2;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 35%,#0000),0 0 22px color-mix(in srgb,var(--glow) 18%,#0000),0 0 60px color-mix(in srgb,var(--glow) 14%,#0000)}
-.cards>li::before,.cards>li::after,.staff li::before,.staff li::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .22s}
-.cards>li.up::before,.cards>li.up::after,.staff li.up::before,.staff li.up::after{opacity:1}
+.cards>li,.staff li,.gl{--glow:var(--c,var(--cyan));position:relative;transition:transform .22s ease-out,box-shadow .22s}
+.cards>li.up,.staff li.up,.pic.up{z-index:2;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 35%,#0000),0 0 22px color-mix(in srgb,var(--glow) 18%,#0000),0 0 60px color-mix(in srgb,var(--glow) 14%,#0000)}
+.cards>li::before,.cards>li::after,.staff li::before,.staff li::after,.gl::before,.gl::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .22s}
+.cards>li.up::before,.cards>li.up::after,.staff li.up::before,.staff li.up::after,.gl.up::before,.gl.up::after{opacity:1}
 /* bright rim near the pointer */
-.cards>li::after,.staff li::after{inset:0;padding:2px;border-radius:inherit;background:radial-gradient(circle 170px at var(--gx) var(--gy),#fff,var(--glow) 30%,#0000 75%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.cards>li::after,.staff li::after,.gl::after{inset:0;padding:2px;border-radius:inherit;background:radial-gradient(circle 170px at var(--gx) var(--gy),#fff,var(--glow) 30%,#0000 75%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* soft halo outside the card near the pointer, fading out away from the edge */
-.cards>li::before,.staff li::before{inset:-32px;padding:32px;background:radial-gradient(circle 200px at calc(var(--gx) + 32px) calc(var(--gy) + 32px),color-mix(in srgb,var(--glow) 75%,#0000),#0000 70%);mask:linear-gradient(90deg,#0000,#000 32px calc(100% - 32px),#0000),linear-gradient(#0000,#000 32px calc(100% - 32px),#0000),linear-gradient(#000 0 0) content-box;mask-composite:intersect,exclude}
+.cards>li::before,.staff li::before,.gl::before{inset:-32px;padding:32px;background:radial-gradient(circle 200px at calc(var(--gx) + 32px) calc(var(--gy) + 32px),color-mix(in srgb,var(--glow) 75%,#0000),#0000 70%);mask:linear-gradient(90deg,#0000,#000 32px calc(100% - 32px),#0000),linear-gradient(#0000,#000 32px calc(100% - 32px),#0000),linear-gradient(#000 0 0) content-box;mask-composite:intersect,exclude}
 .three li:nth-child(2){--glow:var(--red)}.three li:nth-child(3),#fights li{--glow:#ffd54a}
 #features{padding-top:24px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
@@ -127,6 +127,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .look .in{position:relative;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
 .look figure{margin:0;width:min(420px,100%)}
 .look figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #000}
+.pic{--glow:#ffb46b;border-radius:10px}
 .look figcaption{margin-top:10px;color:#d5c6b8;font-size:15px}
 .look .lead{color:#e6d9cc}
 
@@ -161,8 +162,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .news p{color:#b6c0c8;max-width:64ch}
 .feed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,5vw,64px);align-items:start;margin-top:44px}
 .feed .news{margin-top:0}
-.disc{position:sticky;top:88px;overflow:hidden;padding:28px;border-radius:14px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#8a93ff 0,#0000 55%),linear-gradient(160deg,#5865f2,#3b43c8);box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #8a93ff99,0 0 26px #5865f280,0 0 80px #5865f259}
-.disc>svg{position:absolute;right:-26px;bottom:-30px;width:170px;fill:#ffffff14;pointer-events:none}
+.disc{--glow:#dfe3ff;position:sticky;top:88px;padding:28px;border-radius:14px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#8a93ff 0,#0000 55%),linear-gradient(160deg,#5865f2,#3b43c8);box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #8a93ff99,0 0 26px #5865f280,0 0 80px #5865f259}
+.disc{transition:box-shadow .22s}.disc.up{box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #aab1ff,0 0 32px #5865f2a6,0 0 96px #5865f280}
+.disc>svg{position:absolute;right:-26px;bottom:-30px;width:170px;clip-path:inset(0 26px 30px 0 round 0 0 14px 0);fill:#ffffff14;pointer-events:none}
 .disc .top{display:flex;align-items:center;gap:14px}
 .disc .top svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:#ffffff26;fill:#fff}
 .disc h3{font-size:26px;font-stretch:115%;font-weight:800}
@@ -340,7 +342,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 
 <section class="band look" id="look"><div class="in">
   <div><h2>Take a look inside.</h2><p class="lead">This is the enchanter's room. Bring gear you want to keep, then take it to the reforger to reroll its stats.</p></div>
-  <figure><img src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"><figcaption>The reforger, at the end of the hall</figcaption></figure>
+  <figure><div class="pic gl"><img src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"></div><figcaption>The reforger, at the end of the hall</figcaption></figure>
 </div></section>
 
 <section class="band" id="leaderboards"><div class="in">
@@ -364,7 +366,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <h2>News</h2>
   <div class="feed">
     <ol class="news" id="newsList"></ol>
-    <div class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="dclogo" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dclogo"/></svg><h3>Dedupes Discord</h3></div><p>Get updates, find a team and talk to staff.</p><p class="live" data-online hidden><i></i><span></span></p><a class="btn" href="https://discord.gg/eqDdFwuCNQ">Join<span data-members hidden></span></a></div>
+    <div class="disc gl"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="dclogo" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dclogo"/></svg><h3>Dedupes Discord</h3></div><p>Get updates, find a team and talk to staff.</p><p class="live" data-online hidden><i></i><span></span></p><a class="btn" href="https://discord.gg/eqDdFwuCNQ">Join<span data-members hidden></span></a></div>
   </div>
 </div></section>
 
@@ -651,6 +653,17 @@ if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cards,
     pick(li);
   });
   list.addEventListener('pointerleave',()=>pick(null));
+});
+/* single boxes: the reforger picture leans like a card, the Discord box only glows */
+if(!calm&&matchMedia('(hover:hover)').matches)[['.pic',1],['.disc',0]].forEach(([q,lean])=>{
+  const el=$(q);
+  el.addEventListener('pointermove',e=>{
+    const b=el.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*2-1, y=(e.clientY-b.top)/b.height*2-1, t=Math.min(8,2600/b.width);
+    if(lean){el.style.setProperty('--ry',-x*t+'deg');el.style.setProperty('--rx',y*t+'deg')}
+    el.style.setProperty('--gx',(x+1)/2*el.offsetWidth+'px');el.style.setProperty('--gy',(y+1)/2*el.offsetHeight+'px');
+    el.classList.add('up');
+  });
+  el.addEventListener('pointerleave',()=>el.classList.remove('up'));
 });
 
 /* ---------- 3D ---------- */
