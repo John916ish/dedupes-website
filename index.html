@@ -227,6 +227,14 @@ tbody th{position:sticky;left:0;background:#000;text-align:left;font-weight:600;
 thead th:first-child{position:sticky;left:0;background:#000}
 td.no-perk{color:#59636c}
 td.up{font-weight:700}
+/* "Changes only": cells that match the rank before fade out, so each upgrade stands out */
+.cmp .bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.diffBtn{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--dim);font:600 15px Archivo,Arial,sans-serif;cursor:pointer}
+.diffBtn i{position:relative;width:38px;height:22px;border-radius:11px;background:#2a3037;transition:background .2s}
+.diffBtn i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.diffBtn[aria-pressed=true]{color:var(--ink)}.diffBtn[aria-pressed=true] i{background:var(--cyan)}.diffBtn[aria-pressed=true] i::after{transform:translateX(16px)}
+#perks td{transition:opacity .2s}#perks.diff td:not(.up):not(:nth-child(2)){opacity:.15}
+.staff li a.cover{position:absolute;inset:0;border-radius:inherit}
 .after{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px;color:var(--dim)}
 .after p{flex:1 1 320px;max-width:64ch}
 
@@ -235,6 +243,13 @@ td.up{font-weight:700}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:52px 0}
 .steps li{border-top:3px solid var(--cyan);padding-top:20px}
 .steps p{margin-top:10px;color:#b3c7d2}
+/* picture walkthrough for adding the server */
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 52px;counter-reset:s}
+.howto li{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--panel);counter-increment:s}
+.howto div{display:grid;place-items:center;height:120px;padding:10px;border-radius:8px;background:#000}
+.howto img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.howto p{color:#b3c7d2;font-size:15.5px;line-height:1.4}
+.howto p::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:50%;background:var(--cyan);color:#000;font-weight:800;font-size:13px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cta .ip{margin:0}
 .cta>.btn{min-height:56px}
@@ -272,7 +287,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   .hero h1{max-width:none}
   .hero .ip{width:100%}.ip span{flex:1;padding:0 14px;font-size:15px}.ip .btn{min-width:86px;padding:0 14px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.howto{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
   .board{columns:1}
@@ -283,7 +298,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   .row{grid-template-columns:repeat(20,minmax(0,1fr))}.row div{font-size:13px;line-height:1.3}
   .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps,.howto{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -328,6 +343,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   <ul class="cards ranks" id="rankList"></ul>
   <div class="after"><p>You can earn credits by playing too. PvP event wins and the top 3 weekly spots for kills and playtime pay them out.</p><a class="btn" href="https://shop.tebex.io">Get credits</a></div>
   <details class="cmp"><summary class="btn alt">Compare every perk</summary>
+    <div class="bar" style="margin-top:20px"><button type="button" class="diffBtn" id="diffBtn" aria-pressed="false"><i></i>Show only what changes</button></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Rank comparison"><table id="perks"></table></div>
   </details>
 </div></section>
@@ -414,6 +430,8 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <li><h3>Get out there</h3><p>You spawn with a starter kit. Run <code>/rtp</code> to land somewhere random in the wild.</p></li>
     <li><h3>Multiply</h3><p>Find one good item, <code>/dupe</code> it, and share copies with your <code>/team</code>.</p></li>
   </ol>
+  <h3>Adding the server, step by step</h3>
+  <ol class="howto" id="howto" style="margin-top:20px"></ol>
   <div class="cta"><div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div><a class="btn alt" href="https://discord.gg/eqDdFwuCNQ">Join the Discord<span data-members hidden></span></a></div>
 </div></section>
 
@@ -611,6 +629,16 @@ async function live(){
 }
 if(DATA){live();setInterval(live,3e5);setInterval(()=>D&&timers(),3e4)}
 
+/* ---------- joining walkthrough: img/join/N.png ---------- */
+$('#howto').innerHTML=[
+ ['In Multiplayer, click <b>Add Server</b>.','The Add Server button'],
+ ['Paste <code>dedupes.minehut.gg</code> into Server Address.','The Server Address box with dedupes.minehut.gg typed in'],
+ ['Name it <b>Dedupes</b>, or anything you like.','The Server Name box with Dedupes typed in'],
+ ['Click <b>Done</b>.','The Done button'],
+ ['Dedupes is now in your server list. Click it.','Dedupes in the server list'],
+ ['Click <b>Join Server</b>. See you in there!','The Join Server button']
+].map(([t,a],i)=>`<li><div><img src="img/join/${i+1}.png" alt="${a}" loading="lazy"></div><p>${t}</p></li>`).join('');
+
 /* ---------- news, newest first ---------- */
 $('#newsList').innerHTML=[
  ['December 14','Ranked duels','Queue with /ranked and fight players near your Elo. Everyone starts at 800, and your first 10 matches count for more. See where you stand in /lb.'],
@@ -658,6 +686,7 @@ $('#perks').innerHTML='<thead><tr><th scope="col"><span hidden>Perk</span></th>'
   if(v.length===1)v=Array.from({length:8},(_,i)=>i>=v[0]?'✔':'–');
   return`<tr><th scope="row">${k}</th>${v.map((x,i)=>`<td class="${x==='–'?'no-perk':i&&x!==v[i-1]?'up':''}">${x==='–'?'<span aria-label="No">–</span>':x==='✔'?'<span aria-label="Yes">✔</span>':x}</td>`).join('')}</tr>`;
 }).join('')+'</tbody>';
+$('#diffBtn').onclick=e=>{const b=e.currentTarget, on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('#perks').classList.toggle('diff',on)};
 
 /* ---------- rules ---------- */
 // severity, rule, what it means, punishment (same list as /rules in game)
@@ -691,7 +720,7 @@ $('#staffList').innerHTML=[
  ['m4duck','Jr Mod','#5fe0a0'],
  ['_SkyRift','Jr Mod','#5fe0a0'],
  ['Evourai_','Jr Helper','#ffd54a']
-].map(([n,o,c])=>`<li style="--c:${c}"><img alt="" loading="lazy" width="64" height="64" src="https://mc-heads.net/avatar/${n}/64"><div><h3>${n}</h3><span>${o}</span></div></li>`).join('');
+].map(([n,o,c])=>`<li style="--c:${c}"><img alt="" loading="lazy" width="64" height="64" src="https://mc-heads.net/avatar/${n}/64"><div><h3>${n}</h3><span>${o}</span></div><a class="cover" href="https://namemc.com/profile/${n}" target="_blank" rel="noopener" aria-label="${n} on NameMC"></a></li>`).join('');
 
 /* ---------- cards react to the mouse ---------- */
 if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cards,.staff').forEach(list=>{
