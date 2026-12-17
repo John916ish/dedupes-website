@@ -130,20 +130,13 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .look::before{content:"";position:absolute;inset:0;background:linear-gradient(#000,#0000 22%,#0000 45%,#000)}
 .look .in{position:relative;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
 .look figure{margin:0;width:min(420px,100%)}
+.pic a{display:block}
 .look figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #000}
 .pic{--glow:#ffb46b;border-radius:10px}
 .look figcaption{margin-top:10px;color:#d5c6b8;font-size:15px}
-.pic{cursor:zoom-in}
 .thumbs{display:flex;gap:8px;margin-top:12px}
 .thumbs button{flex:1;max-width:96px;aspect-ratio:16/9;padding:0;border:0;border-radius:6px;background:center/cover;cursor:pointer;opacity:.55;outline:2px solid #0000;outline-offset:2px;transition:opacity .2s,outline-color .2s}
 .thumbs button:hover{opacity:.85}.thumbs button[aria-current=true]{opacity:1;outline-color:#ffb46b}
-#shot{width:min(1400px,94vw);max-height:94vh;padding:0;border:0;border-radius:12px;background:#000;color:#fff;overflow:visible}
-#shot::backdrop{background:#000d}
-#shot img{display:block;width:100%;max-height:86vh;object-fit:contain;border-radius:12px}
-#shot p{margin:10px 4px 0;color:#d5c6b8}
-#shot button{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:26px;cursor:pointer}
-#shot button:hover{background:#222e}#shot .prev{left:12px}#shot .next{right:12px}
-#shot .x{top:12px;right:12px;margin:0}
 .look .lead{color:#e6d9cc}
 
 /* leaderboards */
@@ -246,8 +239,11 @@ td.up{font-weight:700}
 /* picture walkthrough for adding the server */
 .howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 52px;counter-reset:s}
 .howto li{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--panel);counter-increment:s}
-.howto div{display:grid;place-items:center;height:120px;padding:10px;border-radius:8px;background:#000}
-.howto img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.howto li{position:relative;transition:transform .2s ease-out,box-shadow .2s}
+.howto li:hover{z-index:2;transform:scale(1.06);box-shadow:0 0 0 1px #37bff866,0 14px 40px #000}
+.howto a{display:grid;place-items:center;height:120px;padding:10px;border-radius:8px;background:#000}
+.howto img{max-width:100%;max-height:100%;image-rendering:pixelated;transition:transform .2s ease-out}
+.howto li:hover img{transform:scale(1.15)}
 .howto p{color:#b3c7d2;font-size:15.5px;line-height:1.4}
 .howto p::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:50%;background:var(--cyan);color:#000;font-weight:800;font-size:13px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -379,8 +375,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 
 <section class="band look" id="look"><div class="in">
   <div><h2>Take a look inside.</h2><p class="lead">This is the enchanter's room. Bring gear you want to keep, then take it to the reforger to reroll its stats.</p></div>
-  <figure><div class="pic gl"><img id="picImg" src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"></div><figcaption id="picCap">The reforger, at the end of the hall</figcaption><div class="thumbs" id="thumbs"></div></figure>
-  <dialog id="shot" aria-label="Screenshot"><img alt=""><p></p><button class="prev" aria-label="Previous">&lsaquo;</button><button class="next" aria-label="Next">&rsaquo;</button><button class="x" aria-label="Close">&times;</button></dialog>
+  <figure><div class="pic gl"><a id="picLink" href="img/reforger.jpg" target="_blank" rel="noopener"><img id="picImg" src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"></a></div><figcaption id="picCap">The reforger, at the end of the hall</figcaption><div class="thumbs" id="thumbs"></div></figure>
 </div></section>
 
 <section class="band" id="leaderboards"><div class="in">
@@ -541,29 +536,21 @@ async function players(){
 }
 players();setInterval(players,60000);
 
-/* ---------- gallery: thumbnails swap the picture, clicking it opens it full size. Add shots here ---------- */
+/* ---------- gallery: thumbnails swap the picture, clicking it opens it in a new tab. Add shots here ---------- */
 const SHOTS=[
  ['img/reforger.jpg','The reforger, at the end of the hall','A wooden hallway leading to the reforger, a villager behind a counter'],
  ['img/enchanter.jpg','The enchanter\'s room','The enchanter\'s room, with bookshelves and an enchanting table']
 ];
 let shotAt=0;
-const box=$('#shot');
 function showShot(i){
   shotAt=(i+SHOTS.length)%SHOTS.length;
   const [src,cap,alt]=SHOTS[shotAt];
   $('#picImg').src=src;$('#picImg').alt=alt;$('#picCap').textContent=cap;
-  box.querySelector('img').src=src;box.querySelector('img').alt=alt;box.querySelector('p').textContent=cap;
+  $('#picLink').href=src;
   $('#thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===shotAt));
 }
 $('#thumbs').innerHTML=SHOTS.length>1?SHOTS.map(([src,cap])=>`<button type="button" aria-label="${cap}" style="background-image:url(${src})"></button>`).join(''):'';
 $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)showShot([...b.parentNode.children].indexOf(b))};
-$('.pic').onclick=()=>{showShot(shotAt);box.showModal()};
-box.querySelector('.prev').onclick=()=>showShot(shotAt-1);
-box.querySelector('.next').onclick=()=>showShot(shotAt+1);
-box.querySelector('.x').onclick=()=>box.close();
-box.onclick=e=>{if(e.target===box)box.close()};
-box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showShot(shotAt-1);if(e.key==='ArrowRight')showShot(shotAt+1)});
-box.querySelectorAll('.prev,.next').forEach(b=>b.hidden=SHOTS.length<2);
 showShot(0);
 
 /* ---------- Discord members ---------- */
@@ -637,7 +624,7 @@ $('#howto').innerHTML=[
  ['Click <b>Done</b>.','The Done button'],
  ['Dedupes is now in your server list. Click it.','Dedupes in the server list'],
  ['Click <b>Join Server</b>. See you in there!','The Join Server button']
-].map(([t,a],i)=>`<li><div><img src="img/join/${i+1}.png" alt="${a}" loading="lazy"></div><p>${t}</p></li>`).join('');
+].map(([t,a],i)=>`<li><a href="img/join/${i+1}.png" target="_blank" rel="noopener"><img src="img/join/${i+1}.png" alt="${a}" loading="lazy"></a><p>${t}</p></li>`).join('');
 
 /* ---------- news, newest first ---------- */
 $('#newsList').innerHTML=[
