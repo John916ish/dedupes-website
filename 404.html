@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Dedupes</title>
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#f2f5f7;--dim:#8a96a0;--cyan:#37bff8;--red:#ff4757}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 60% at 50% 40%,#06293a 0,#020a0f 55%,#000 100%);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;text-align:center;overflow:hidden}
+main{position:relative;z-index:1;max-width:560px}
+h1{font-size:clamp(110px,26vw,220px);line-height:.9;font-stretch:125%;font-weight:900;letter-spacing:-.03em;background:linear-gradient(#fff,#7fd3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px #37bff855)}
+h2{margin-top:18px;font-size:clamp(24px,4vw,32px);font-stretch:115%;font-weight:800}
+p{margin-top:12px;color:#b3c7d2}
+.ip{display:inline-flex;margin-top:30px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #2a323a}
+.ip span{padding:14px 20px;background:#0b0d10;font:700 17px 'JetBrains Mono',monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:0;border-radius:6px;background:var(--cyan);color:#001a26;font:700 17px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#82d8ff}
+.ip .btn{border-radius:0;min-height:auto}
+.home{display:flex;width:fit-content;margin:22px auto 0;background:#191d22;color:var(--ink)}.home:hover{background:#2a3037}
+/* falling hearts in the background */
+i{position:fixed;top:-40px;width:var(--s);height:var(--s);background:#000;opacity:.85;clip-path:polygon(20% 0,40% 0,50% 15%,60% 0,80% 0,100% 20%,100% 45%,50% 100%,0 45%,0 20%);animation:fall var(--d) linear var(--w) infinite}
+@keyframes fall{to{transform:translateY(calc(100svh + 80px)) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>404</h1>
+  <h2>This page got lost in the void.</h2>
+  <p>Maybe it was a dupe that didn't work. The server is still where you left it.</p>
+  <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" id="copy">Copy IP</button></div>
+  <a class="btn home" href="/">Back to the home page</a>
+</main>
+<script>
+const b=document.getElementById('copy');
+b.onclick=async()=>{
+  try{await navigator.clipboard.writeText('dedupes.minehut.gg');b.textContent='Copied'}
+  catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy IP',1800);
+};
+for(let n=0;n<14;n++){
+  const h=document.createElement('i');
+  h.style.cssText=`left:${Math.random()*100}vw;--s:${14+Math.random()*22}px;--d:${7+Math.random()*8}s;--w:${-Math.random()*15}s;--r:${Math.random()*360-180}deg`;
+  document.body.append(h);
+}
+</script>
+</body>
+</html>
