@@ -663,18 +663,18 @@ $('#doors').innerHTML=Array.from({length:8},(_,i)=>`<li class="${today>=new Date
 /* ---------- ranks ---------- */
 // name, colour, copies per /dupe, credits, what it adds on top of the rank before
 $('#rankList').innerHTML=[
- ['VIP','#55ff55',12,500,['VIP kit and chat prefix','/craft, /anvil and /furnace anywhere','/fly in the hub','2 ender chest pages','3 common and 2 uncommon keys, 250 shards']],
- ['VIP+','#d9ff4a',15,1000,['VIP+ kit','Keep your XP on death','2 extra team slots','3 uncommon and 2 rare keys, 500 shards']],
- ['MVP','#55ffff',20,2000,['MVP kit','Pick a nickname with /nick','3 ender chest pages','3 rare and 2 epic keys, 1,000 shards']],
- ['MVP+','#ffe135',25,3500,['MVP+ kit','Keep your inventory on death','4 ender chest pages','3 epic and 2 legendary keys, 2,000 shards']],
- ['Legend','#ffb800',30,6000,['Legend kit','5 ender chest pages','20 auction listings','3 legendary and 2 mythic keys, 3,500 shards']],
- ['Legend+','#ff9f1c',40,9000,['Legend+ kit','No /tpa cooldown','Instant warps','3 mythic and 1 exotic key, 5,000 shards']],
- ['Immortal','#ff4fd8',50,15000,['Immortal kit','10 bonus shards per kill','30 auction listings','3 exotic and 3 mythic keys, 10,000 shards']]
+ ['VIP','#55ff55',15,500,['VIP kit and chat prefix','/craft, /anvil and /furnace anywhere','/fly in the hub','2 ender chest pages','3 common and 2 uncommon keys, 250 shards']],
+ ['VIP+','#d9ff4a',20,1000,['VIP+ kit','Keep your XP on death','2 extra team slots','3 uncommon and 2 rare keys, 500 shards']],
+ ['MVP','#55ffff',25,2000,['MVP kit','Pick a nickname with /nick','3 ender chest pages','3 rare and 2 epic keys, 1,000 shards']],
+ ['MVP+','#ffe135',32,3500,['MVP+ kit','Keep your inventory on death','4 ender chest pages','3 epic and 2 legendary keys, 2,000 shards']],
+ ['Legend','#ffb800',40,6000,['Legend kit','5 ender chest pages','20 auction listings','3 legendary and 2 mythic keys, 3,500 shards']],
+ ['Legend+','#ff9f1c',50,9000,['Legend+ kit','No /tpa cooldown','Instant warps','3 mythic and 1 exotic key, 5,000 shards']],
+ ['Immortal','#ff4fd8',64,15000,['Immortal kit','10 bonus shards per kill','30 auction listings','3 exotic and 3 mythic keys, 10,000 shards']]
 ].map(([n,c,d,p,t],i,all)=>`<li style="--c:${c}"${i===6?' class="wide"':''}><h3>${n}</h3><span>${p.toLocaleString('en-US')} credits</span><b class="n">${d}<small>copies per /dupe</small></b><ul>${i?`<li>Everything in ${all[i-1][0]}</li>`:''}${t.map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
 
 /* ---------- rank comparison: [perk, no rank, VIP ... Immortal], or [perk, first rank that has it] ---------- */
 $('#perks').innerHTML='<thead><tr><th scope="col"><span hidden>Perk</span></th>'+[['No rank',''],['VIP','#55ff55'],['VIP+','#d9ff4a'],['MVP','#55ffff'],['MVP+','#ffe135'],['Legend','#ffb800'],['Legend+','#ff9f1c'],['Immortal','#ff4fd8']].map(([n,c])=>`<th scope="col"${c?` style="--c:${c}"`:''}>${n}</th>`).join('')+'</tr></thead><tbody>'+[
- ['Copies per /dupe',10,12,15,20,25,30,40,50],
+ ['Copies per /dupe',10,15,20,25,32,40,50,64],
  ['Bonus shards per kill','–','+1','+2','+3','+4','+5','+7','+10'],
  ['Ender chest pages',1,2,2,3,4,5,5,5],
  ['Auction listings',10,12,14,16,18,20,25,30],
