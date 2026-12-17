@@ -82,10 +82,15 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cards>li{display:flex;flex-direction:column;padding:26px;border-radius:12px;background:var(--panel)}
 .cards p{margin-top:10px;color:#b6c0c8;font-size:16px}
 .cards .wide{grid-column:span 2}
-/* hovered card: glows, leans toward the pointer and grows while its row shrinks. The classes are set in the script */
-.cards>li,.staff li{--glow:var(--c,var(--cyan));transition:transform .22s ease-out,box-shadow .22s}
-.cards>li.up,.staff li.up{position:relative;z-index:2;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--glow) 85%,#0000),0 0 22px color-mix(in srgb,var(--glow) 45%,#0000),0 0 70px color-mix(in srgb,var(--glow) 40%,#0000)}
-.cards>li.by,.staff li.by{transform:scale(.97)}
+/* hovered card: glows (brightest at the pointer, --gx/--gy), leans toward the pointer and grows. The classes are set in the script */
+.cards>li,.staff li{--glow:var(--c,var(--cyan));position:relative;transition:transform .22s ease-out,box-shadow .22s}
+.cards>li.up,.staff li.up{z-index:2;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 35%,#0000),0 0 22px color-mix(in srgb,var(--glow) 18%,#0000),0 0 60px color-mix(in srgb,var(--glow) 14%,#0000)}
+.cards>li::before,.cards>li::after,.staff li::before,.staff li::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .22s}
+.cards>li.up::before,.cards>li.up::after,.staff li.up::before,.staff li.up::after{opacity:1}
+/* bright rim near the pointer */
+.cards>li::after,.staff li::after{inset:0;padding:2px;border-radius:inherit;background:radial-gradient(circle 170px at var(--gx) var(--gy),#fff,var(--glow) 30%,#0000 75%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* soft halo outside the card near the pointer, fading out away from the edge */
+.cards>li::before,.staff li::before{inset:-32px;padding:32px;background:radial-gradient(circle 200px at calc(var(--gx) + 32px) calc(var(--gy) + 32px),color-mix(in srgb,var(--glow) 75%,#0000),#0000 70%);mask:linear-gradient(90deg,#0000,#000 32px calc(100% - 32px),#0000),linear-gradient(#0000,#000 32px calc(100% - 32px),#0000),linear-gradient(#000 0 0) content-box;mask-composite:intersect,exclude}
 .three li:nth-child(2){--glow:var(--red)}.three li:nth-child(3),#fights li{--glow:#ffd54a}
 #features{padding-top:24px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
@@ -626,7 +631,7 @@ if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cards,
   const pick=li=>{
     if(li===on)return;
     on=li;
-    for(const c of list.children){c.classList.toggle('up',c===li);c.classList.toggle('by',!!li&&c!==li&&c.offsetTop===li.offsetTop)}
+    for(const c of list.children)c.classList.toggle('up',c===li);
   };
   list.addEventListener('pointermove',e=>{
     let li=e.target;
@@ -634,6 +639,7 @@ if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cards,
     if(li===list)return pick(null);
     const b=li.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*2-1, y=(e.clientY-b.top)/b.height*2-1, t=Math.min(8,2600/b.width);
     li.style.setProperty('--ry',-x*t+'deg');li.style.setProperty('--rx',y*t+'deg');
+    li.style.setProperty('--gx',(x+1)/2*li.offsetWidth+'px');li.style.setProperty('--gy',(y+1)/2*li.offsetHeight+'px');
     pick(li);
   });
   list.addEventListener('pointerleave',()=>pick(null));
