@@ -59,6 +59,10 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .hero h1{max-width:7.6em}
 .hero p{font-size:20px;max-width:34ch;margin-top:20px;color:#c6d2da}
 .hero .opens{font-size:17px;font-weight:700;color:var(--red);margin:0 0 18px}
+.hero .opens.live{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:99px;background:#0d2a1a;color:#5ff09a;box-shadow:0 0 0 1px #3ba55d88,0 0 24px #3ba55d55}
+.opens.live::before{content:"";width:10px;height:10px;border-radius:50%;background:#5ff09a;animation:beat 1.6s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 #5ff09acc}100%{box-shadow:0 0 0 12px #5ff09a00}}
+.hero.flash .in{animation:flash 1.2s ease-out}@keyframes flash{0%{filter:brightness(2.2)}100%{filter:none}}
 .ip{display:flex;margin-top:30px;border-radius:8px;background:#0d1318;box-shadow:0 0 0 1px #24303a}
 .ip span{padding:0 20px;font:700 17px/56px "JetBrains Mono",Consolas,monospace;user-select:all}
 .ip .btn{min-height:56px;min-width:112px;border-radius:0 8px 8px 0}
@@ -129,6 +133,17 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .look figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #000}
 .pic{--glow:#ffb46b;border-radius:10px}
 .look figcaption{margin-top:10px;color:#d5c6b8;font-size:15px}
+.pic{cursor:zoom-in}
+.thumbs{display:flex;gap:8px;margin-top:12px}
+.thumbs button{flex:1;max-width:96px;aspect-ratio:16/9;padding:0;border:0;border-radius:6px;background:center/cover;cursor:pointer;opacity:.55;outline:2px solid #0000;outline-offset:2px;transition:opacity .2s,outline-color .2s}
+.thumbs button:hover{opacity:.85}.thumbs button[aria-current=true]{opacity:1;outline-color:#ffb46b}
+#shot{width:min(1400px,94vw);max-height:94vh;padding:0;border:0;border-radius:12px;background:#000;color:#fff;overflow:visible}
+#shot::backdrop{background:#000d}
+#shot img{display:block;width:100%;max-height:86vh;object-fit:contain;border-radius:12px}
+#shot p{margin:10px 4px 0;color:#d5c6b8}
+#shot button{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:26px;cursor:pointer}
+#shot button:hover{background:#222e}#shot .prev{left:12px}#shot .next{right:12px}
+#shot .x{top:12px;right:12px;margin:0}
 .look .lead{color:#e6d9cc}
 
 /* leaderboards */
@@ -143,6 +158,12 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .card div b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
 .card div span{color:var(--dim);font-size:15px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:34px;padding:4px}
+/* placeholder board until the live data arrives */
+.preview{pointer-events:none;user-select:none}
+.preview .tabs{opacity:.5}
+.preview .board{filter:blur(2.5px);opacity:.7;mask:linear-gradient(#000 25%,#0000 95%)}
+.preview .board u{flex:none;width:36px;height:36px;border-radius:4px;background:#1d242b}
+.preview .board em{display:block;height:14px;border-radius:7px;background:#2a323a}
 .tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#12161a;color:var(--dim);font:700 15px Archivo,Arial,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#f3f7fa;color:#000}
 .board{columns:2;column-gap:40px;margin-top:18px}
@@ -280,7 +301,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <p class="opens" id="opens">Opens Friday, December 18 at 5 PM PST</p>
     <div class="clock" id="clock" role="timer" hidden></div>
     <h1>Dupe, gear, fight, repeat.</h1>
-    <p>Dedupes is a lifesteal PvP server where you can copy your best gear, but never your hearts.</p>
+    <p>Dedupes is a handcrafted Lifesteal PvP server featuring a unique <code>/dupe</code> mechanic, offering a fresh twist on the classic Lifesteal experience.</p>
     <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div>
     <p class="under"><span id="online"></span><a href="https://discord.gg/eqDdFwuCNQ" data-members hidden></a></p>
     <div class="dupe"><output id="count" aria-live="polite">1 sword</output><button class="btn" id="dupeBtn">/dupe</button></div>
@@ -342,12 +363,14 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 
 <section class="band look" id="look"><div class="in">
   <div><h2>Take a look inside.</h2><p class="lead">This is the enchanter's room. Bring gear you want to keep, then take it to the reforger to reroll its stats.</p></div>
-  <figure><div class="pic gl"><img src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"></div><figcaption>The reforger, at the end of the hall</figcaption></figure>
+  <figure><div class="pic gl"><img id="picImg" src="img/reforger.jpg" alt="A wooden hallway leading to the reforger, a villager behind a counter" width="960" height="540" loading="lazy"></div><figcaption id="picCap">The reforger, at the end of the hall</figcaption><div class="thumbs" id="thumbs"></div></figure>
+  <dialog id="shot" aria-label="Screenshot"><img alt=""><p></p><button class="prev" aria-label="Previous">&lsaquo;</button><button class="next" aria-label="Next">&rsaquo;</button><button class="x" aria-label="Close">&times;</button></dialog>
 </div></section>
 
 <section class="band" id="leaderboards"><div class="in">
   <h2>Leaderboards</h2>
   <p class="soon" id="soon">Leaderboards and player lookup go live when the server opens. Everyone starts from zero.</p>
+  <div class="preview" id="preview" aria-hidden="true"><div class="tabs" id="pvTabs"></div><ol class="board" id="pvBoard"></ol></div>
   <div id="live" hidden>
     <form class="find" id="find"><input id="who" list="names" placeholder="Player name" aria-label="Player name" autocomplete="off" maxlength="20"><datalist id="names"></datalist><button class="btn">Look up</button></form>
     <div id="card" aria-live="polite"></div>
@@ -397,12 +420,12 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
 <section class="band" id="faq"><div class="in">
   <h2>FAQ</h2>
   <ul class="cards faq">
-    <li><h3>When does it open?</h3><p>Friday, December 18 at 5 PM PST. The countdown at the top of this page runs to that moment wherever you are.</p></li>
+    <li><h3>When does it open?</h3><p id="whenOpen">Friday, December 18 at 5 PM PST. The countdown at the top of this page runs to that moment wherever you are.</p></li>
     <li><h3>How do I join?</h3><p>Add <code>dedupes.minehut.gg</code> as a server in Minecraft Java. Already on Minehut? Type <code>/join dedupes</code> in chat.</p></li>
     <li><h3>How do I dupe items?</h3><p>Hold the item and run <code>/dupe</code>. Add a number for more copies, like <code>/dupe 10</code>.</p></li>
     <li><h3>What can't be duped?</h3><p>Hearts, crate keys, elytra, spawners, spawn eggs, nether stars, dragon eggs, player heads and enchanted golden apples. If one is inside a shulker, the copy comes out without it.</p></li>
     <li><h3>What is lifesteal?</h3><p>Killing a player takes one of their hearts. Hearts are items too, so you can take yours out with <code>/withdrawheart</code> to trade or stash.</p></li>
-    <li><h3>Can I join on Bedrock?</h3><p>No, Dedupes is for Minecraft Java.</p></li>
+    <li><h3>Can I join on Bedrock?</h3><p>Not yet. Bedrock support for Dedupes is coming soon. For now it's Minecraft Java only.</p></li>
     <li><h3>Which version do I need?</h3><p>The server runs 26.3, and that plays best. Most other Java versions can join as well.</p></li>
     <li><h3>Won't I get banned for duping?</h3><p>Not for using <code>/dupe</code>, that's the whole point. Finding a way around the list of items that can't be duped is a 14 day ban.</p></li>
     <li><h3>What do I lose when I die?</h3><p>Your items, plus one heart if a player killed you. Only your killer and their team can pick up the drops for the first 15 seconds. MVP+ and above keep their inventory, unless they log out mid-fight.</p></li>
@@ -474,10 +497,18 @@ $('#mark').src=px('sword',IRON);
 
 /* ---------- opening countdown: Dec 18 2026, 5 PM PST ---------- */
 const OPENS=Date.UTC(2026,11,19,1), today=new Date();
+let watched=false; // true once the countdown has shown, so the switch flashes only when it happens on screen
 function tick(){
   const s=Math.ceil((OPENS-Date.now())/1000);
   $('#clock').hidden=s<=0;
-  if(s<=0){$('#opens').textContent='Open now';$('#soon').textContent='Leaderboards are on their way. Check back in a few minutes.';return}
+  if(s<=0){
+    const o=$('#opens');o.textContent='Dedupes is open. Jump in!';o.classList.add('live');
+    $('#whenOpen').innerHTML='It\'s open now. Join at <code>dedupes.minehut.gg</code>.';
+    $('#soon').textContent='Leaderboards are on their way. Check back in a few minutes.';
+    if(watched){$('.hero').classList.add('flash');players()}
+    return
+  }
+  watched=true;
   $('#clock').innerHTML=[[Math.floor(s/86400),'days'],[Math.floor(s/3600)%24,'hours'],[Math.floor(s/60)%60,'minutes'],[s%60,'seconds']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b>${l}</div>`).join('');
   setTimeout(tick,1000);
 }
@@ -491,6 +522,31 @@ async function players(){
   }catch{$('#online').textContent=''}
 }
 players();setInterval(players,60000);
+
+/* ---------- gallery: thumbnails swap the picture, clicking it opens it full size. Add shots here ---------- */
+const SHOTS=[
+ ['img/reforger.jpg','The reforger, at the end of the hall','A wooden hallway leading to the reforger, a villager behind a counter'],
+ ['img/enchanter.jpg','The enchanter\'s room','The enchanter\'s room, with bookshelves and an enchanting table']
+];
+let shotAt=0;
+const box=$('#shot');
+function showShot(i){
+  shotAt=(i+SHOTS.length)%SHOTS.length;
+  const [src,cap,alt]=SHOTS[shotAt];
+  $('#picImg').src=src;$('#picImg').alt=alt;$('#picCap').textContent=cap;
+  box.querySelector('img').src=src;box.querySelector('img').alt=alt;box.querySelector('p').textContent=cap;
+  $('#thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===shotAt));
+}
+$('#thumbs').innerHTML=SHOTS.length>1?SHOTS.map(([src,cap])=>`<button type="button" aria-label="${cap}" style="background-image:url(${src})"></button>`).join(''):'';
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)showShot([...b.parentNode.children].indexOf(b))};
+$('.pic').onclick=()=>{showShot(shotAt);box.showModal()};
+box.querySelector('.prev').onclick=()=>showShot(shotAt-1);
+box.querySelector('.next').onclick=()=>showShot(shotAt+1);
+box.querySelector('.x').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box)box.close()};
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showShot(shotAt-1);if(e.key==='ArrowRight')showShot(shotAt+1)});
+box.querySelectorAll('.prev,.next').forEach(b=>b.hidden=SHOTS.length<2);
+showShot(0);
 
 /* ---------- Discord members ---------- */
 fetch('https://discord.com/api/v10/invites/eqDdFwuCNQ?with_counts=true').then(r=>r.json()).then(d=>{
@@ -529,6 +585,8 @@ function boards(){
   const rows=D.boards[tab]||[];
   $('#board').innerHTML=rows.map((r,i)=>`<li><i>${i+1}</i>${face(r.uuid)}<span>${esc(r.name)}</span><b>${esc(r.value)}</b></li>`).join('')||'<li><span>Nobody yet. Go and take first place.</span></li>';
 }
+$('#pvTabs').innerHTML=BOARDS.map(([k,l],i)=>`<button type="button" tabindex="-1" aria-pressed="${!i}">${l}</button>`).join('');
+$('#pvBoard').innerHTML=[62,48,55,40,51,36,44,58,39,47].map((w,i)=>`<li><i>${i+1}</i><u></u><span><em style="width:${w}%"></em></span><b>0</b></li>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;boards();$(`#tabs [data-k=${tab}]`).focus()}};
 $('#find').onsubmit=e=>{
   e.preventDefault();
@@ -546,7 +604,7 @@ async function live(){
   try{
     // the raw gist is cached for 5 minutes, so ask for a new copy that often
     D=await (await fetch(DATA+'?t='+Math.floor(Date.now()/3e5))).json();
-    $('#soon').hidden=true;$('#live').hidden=false;
+    $('#soon').hidden=true;$('#preview').hidden=true;$('#live').hidden=false;
     $('#names').innerHTML=D.players.map(p=>`<option value="${esc(p.name)}">`).join('');
     boards();timers();
   }catch{}
