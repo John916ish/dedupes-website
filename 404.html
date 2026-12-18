@@ -33,13 +33,13 @@ i{position:fixed;top:-40px;width:var(--s);height:var(--s);background:#000;opacit
   <h1>404</h1>
   <h2>This page got lost in the void.</h2>
   <p>Maybe it was a dupe that didn't work. The server is still where you left it.</p>
-  <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" id="copy">Copy IP</button></div>
+  <div class="ip"><span>play.dedupes.club</span><button class="btn" id="copy">Copy IP</button></div>
   <a class="btn home" href="/">Back to the home page</a>
 </main>
 <script>
 const b=document.getElementById('copy');
 b.onclick=async()=>{
-  try{await navigator.clipboard.writeText('dedupes.minehut.gg');b.textContent='Copied'}
+  try{await navigator.clipboard.writeText('play.dedupes.club');b.textContent='Copied'}
   catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Selected'}
   setTimeout(()=>b.textContent='Copy IP',1800);
 };

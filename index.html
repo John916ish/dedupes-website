@@ -6,11 +6,11 @@
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="claude:search" content="Website for Dedupes, a Minecraft Java lifesteal dupe PvP server. Visitors copy the server address, multiply a 3D voxel iron sword with a dupe button, poke a beating 3D heart, look up players and leaderboards, and read about fights, ranks, news, FAQ and rules. Pure black page with cyan and heart red. Also: Minecraft server landing page, SMP site.">
-<meta name="description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
+<meta name="description" content="Lifesteal dupe PvP on Minecraft Java. Join at play.dedupes.club.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Dedupes">
-<meta property="og:description" content="Lifesteal dupe PvP on Minecraft Java. Join at dedupes.minehut.gg.">
+<meta property="og:description" content="Lifesteal dupe PvP on Minecraft Java. Join at play.dedupes.club.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dedupes.club/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -328,7 +328,7 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
     <div class="clock" id="clock" role="timer" hidden></div>
     <h1>Dupe, gear, fight, repeat.</h1>
     <p>Dedupes is a handcrafted Lifesteal PvP server featuring a unique <code>/dupe</code> mechanic, offering a fresh twist on the classic Lifesteal experience.</p>
-    <div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div>
+    <div class="ip"><span>play.dedupes.club</span><button class="btn" data-copy>Copy IP</button></div>
     <p class="under"><span id="online"></span><a href="https://discord.gg/eqDdFwuCNQ" data-members hidden></a></p>
     <div class="dupe"><output id="count" aria-live="polite">1 sword</output><button class="btn" id="dupeBtn">/dupe</button></div>
   </div>
@@ -446,14 +446,14 @@ footer p{flex-basis:100%;color:#86a3b1;font-size:14px;margin-top:12px}
   </ol>
   <h3>Adding the server, step by step</h3>
   <ol class="howto" id="howto" style="margin-top:20px"></ol>
-  <div class="cta"><div class="ip"><span>dedupes.minehut.gg</span><button class="btn" data-copy>Copy IP</button></div><a class="btn alt" href="https://discord.gg/eqDdFwuCNQ">Join the Discord<span data-members hidden></span></a></div>
+  <div class="cta"><div class="ip"><span>play.dedupes.club</span><button class="btn" data-copy>Copy IP</button></div><a class="btn alt" href="https://discord.gg/eqDdFwuCNQ">Join the Discord<span data-members hidden></span></a></div>
 </div></section>
 
 <section class="band" id="faq"><div class="in">
   <h2>FAQ</h2>
   <ul class="cards faq">
     <li><h3>When does it open?</h3><p id="whenOpen">Friday, December 18 at 5 PM PST. The countdown at the top of this page runs to that moment wherever you are.</p></li>
-    <li><h3>How do I join?</h3><p>Add <code>dedupes.minehut.gg</code> as a server in Minecraft Java. Already on Minehut? Type <code>/join dedupes</code> in chat.</p></li>
+    <li><h3>How do I join?</h3><p>Add <code>play.dedupes.club</code> as a server in Minecraft Java. Already on Minehut? Type <code>/join dedupes</code> in chat. If the address doesn't connect, use <code>dedupes.minehut.gg</code>.</p></li>
     <li><h3>How do I dupe items?</h3><p>Hold the item and run <code>/dupe</code>. Add a number for more copies, like <code>/dupe 10</code>.</p></li>
     <li><h3>What can't be duped?</h3><p>Hearts, crate keys, elytra, spawners, spawn eggs, nether stars, dragon eggs, player heads and enchanted golden apples. If one is inside a shulker, the copy comes out without it.</p></li>
     <li><h3>What is lifesteal?</h3><p>Killing a player takes one of their hearts. Hearts are items too, so you can take yours out with <code>/withdrawheart</code> to trade or stash.</p></li>
@@ -541,7 +541,7 @@ function tick(){
   $('#clock').hidden=s<=0;
   if(s<=0){
     const o=$('#opens');o.textContent='Dedupes is open. Jump in!';o.classList.add('live');
-    $('#whenOpen').innerHTML='It\'s open now. Join at <code>dedupes.minehut.gg</code>.';
+    $('#whenOpen').innerHTML='It\'s open now. Join at <code>play.dedupes.club</code>.';
     $('#soon').textContent='Leaderboards are on their way. Check back in a few minutes.';
     if(watched){$('.hero').classList.add('flash');players()}
     return
@@ -599,7 +599,7 @@ function toast(html){
   t.innerHTML=html;t.classList.add('on');clearTimeout(t.timer);t.timer=setTimeout(()=>t.classList.remove('on'),5000);
 }
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
-  try{await navigator.clipboard.writeText('dedupes.minehut.gg');b.textContent='Copied';toast('Copied! In Minecraft, go to Multiplayer, Add Server and paste it.<a href="#howto">Show me</a>')}
+  try{await navigator.clipboard.writeText('play.dedupes.club');b.textContent='Copied';toast('Copied! In Minecraft, go to Multiplayer, Add Server and paste it.<a href="#howto">Show me</a>')}
   catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Selected';toast('Press Ctrl+C to copy it, then paste it into Add Server in Multiplayer.<a href="#howto">Show me</a>')}
   setTimeout(()=>b.textContent='Copy IP',1800);
 });
@@ -660,7 +660,7 @@ if(DATA){live();setInterval(live,3e5);setInterval(()=>D&&timers(),3e4)}
 /* ---------- joining walkthrough: img/join/N.png ---------- */
 $('#howto').innerHTML=[
  ['In Multiplayer, click <b>Add Server</b>.','The Add Server button'],
- ['Paste <code>dedupes.minehut.gg</code> into Server Address.','The Server Address box with dedupes.minehut.gg typed in'],
+ ['Paste <code>play.dedupes.club</code> into Server Address.','The Server Address box with dedupes.minehut.gg typed in'],
  ['Name it <b>Dedupes</b>, or anything you like.','The Server Name box with Dedupes typed in'],
  ['Click <b>Done</b>.','The Done button'],
  ['Dedupes is now in your server list. Click it.','Dedupes in the server list'],
